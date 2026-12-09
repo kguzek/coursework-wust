@@ -1,0 +1,14 @@
+{
+  "name": "RgbLed",
+  "keywords": "led, rgb",
+  "description": "RGB LED driver for IoT Laboratory",
+  "authors": [
+    {
+      "name": "Kamil Marczak",
+      "maintainer": true
+    }
+  ],
+  "version": "1.0.0",
+  "frameworks": "arduino",
+  "platforms": "*"
+}
