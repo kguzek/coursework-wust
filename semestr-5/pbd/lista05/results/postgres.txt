@@ -1,0 +1,654 @@
+SELECT version(), CURRENT_DATE AS data_wykonania;
+                                                         version                                                          | data_wykonania 
+--------------------------------------------------------------------------------------------------------------------------+----------------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | 2026-12-11
+(1 row)
+
+WITH kotki AS (
+  SELECT pseudo FROM kocury WHERE plec = 'D'
+), zadziorne AS (
+  SELECT DISTINCT wk.pseudo
+  FROM wrogowie_kocurow wk
+  JOIN wrogowie w ON w.imie_wroga = wk.imie_wroga
+  WHERE w.stopien_wrogosci > 5
+)
+SELECT k.pseudo AS "Zadziorne kotki"
+FROM kotki k
+JOIN zadziorne z ON z.pseudo = k.pseudo
+ORDER BY k.pseudo;
+ Zadziorne kotki 
+-----------------
+ DAMA
+ LASKA
+ UCHO
+(3 rows)
+
+WITH RECURSIVE podlegli AS (
+  SELECT pseudo, plec, funkcja, nr_bandy, 1 AS poziom
+  FROM kocury
+  WHERE plec = 'M' AND funkcja = 'BANDZIOR'
+  UNION ALL
+  SELECT k.pseudo, k.plec, k.funkcja, k.nr_bandy, p.poziom + 1
+  FROM kocury k
+  JOIN podlegli p ON k.szef = p.pseudo
+) SEARCH DEPTH FIRST BY pseudo SET kolejnosc
+SELECT poziom AS "Poziom", pseudo AS "Pseudonim", funkcja AS "Funkcja",
+       nr_bandy AS "Nr bandy"
+FROM podlegli
+WHERE plec = 'M'
+ORDER BY kolejnosc;
+ Poziom | Pseudonim | Funkcja  | Nr bandy 
+--------+-----------+----------+----------
+      1 | LYSY      | BANDZIOR |        2
+      2 | PLACEK    | LOWCZY   |        2
+      2 | RURA      | LAPACZ   |        2
+      1 | ZOMBI     | BANDZIOR |        3
+      3 | ZERO      | KOT      |        3
+(5 rows)
+
+WITH RECURSIVE drzewo AS (
+  SELECT pseudo, imie, funkcja, szef, myszy_extra, 0 AS poziom
+  FROM kocury
+  WHERE szef IS NULL
+  UNION ALL
+  SELECT k.pseudo, k.imie, k.funkcja, k.szef, k.myszy_extra, d.poziom + 1
+  FROM kocury k
+  JOIN drzewo d ON k.szef = d.pseudo
+) SEARCH DEPTH FIRST BY pseudo SET kolejnosc
+SELECT rpad(lpad(poziom::text, poziom * 4 + 1, '===>'), 16) || imie AS "Hierarchia",
+       COALESCE(szef, 'Sam sobie panem') AS "Pseudo szefa",
+       funkcja AS "Funkcja"
+FROM drzewo
+WHERE myszy_extra IS NOT NULL
+ORDER BY kolejnosc;
+       Hierarchia        |  Pseudo szefa   | Funkcja  
+-------------------------+-----------------+----------
+ 0               MRUCZEK | Sam sobie panem | SZEFUNIO
+ ===>1           MICKA   | TYGRYS          | MILUSIA
+ ===>1           BOLEK   | TYGRYS          | BANDZIOR
+ ===>===>2       BELA    | LYSY            | MILUSIA
+ ===>1           RUDA    | TYGRYS          | MILUSIA
+ ===>1           KOREK   | TYGRYS          | BANDZIOR
+ ===>===>2       SONIA   | ZOMBI           | MILUSIA
+(7 rows)
+
+SELECT k.pseudo AS "Pseudonim", b.nazwa AS "Nazwa bandy"
+FROM kocury k
+JOIN funkcje f ON f.funkcja = k.funkcja
+LEFT JOIN bandy b ON b.nr_bandy = k.nr_bandy
+WHERE NOT EXISTS (SELECT 1 FROM kocury p WHERE p.szef = k.pseudo)
+  AND EXISTS (SELECT 1 FROM wrogowie_kocurow w WHERE w.pseudo = k.pseudo)
+  AND k.przydzial_myszy >= f.min_myszy + (f.max_myszy - f.min_myszy) / 3
+ORDER BY b.nazwa, k.pseudo;
+ Pseudonim |  Nazwa bandy   
+-----------+----------------
+ LASKA     | CZARNI RYCERZE
+ PLACEK    | CZARNI RYCERZE
+ RURA      | CZARNI RYCERZE
+ SZYBKA    | CZARNI RYCERZE
+ BOLEK     | SZEFOSTWO
+(5 rows)
+
+CREATE OR REPLACE TEMP VIEW v_statystyki_band AS
+SELECT b.nazwa AS nazwa_bandy,
+       ROUND(AVG(k.przydzial_myszy), 2) AS sre_spoz,
+       MAX(k.przydzial_myszy) AS max_spoz,
+       MIN(k.przydzial_myszy) AS min_spoz,
+       COUNT(*) AS koty,
+       COUNT(k.myszy_extra) AS koty_z_dod
+FROM bandy b
+JOIN kocury k ON k.nr_bandy = b.nr_bandy
+GROUP BY b.nr_bandy, b.nazwa;
+CREATE VIEW
+SELECT * FROM v_statystyki_band ORDER BY nazwa_bandy;
+   nazwa_bandy   | sre_spoz | max_spoz | min_spoz | koty | koty_z_dod 
+-----------------+----------+----------+----------+------+------------
+ BIALI LOWCY     |    49.75 |       75 |       20 |    4 |          2
+ CZARNI RYCERZE  |    56.80 |       72 |       24 |    5 |          2
+ LACIACI MYSLIWI |    49.40 |       65 |       40 |    5 |          0
+ SZEFOSTWO       |    50.00 |      103 |       22 |    4 |          3
+(4 rows)
+
+SELECT k.pseudo AS "PSEUDONIM", k.imie AS "IMIE", k.funkcja AS "FUNKCJA",
+       k.przydzial_myszy AS "ZJADA",
+       'OD ' || v.min_spoz || ' DO ' || v.max_spoz AS "GRANICE SPOZYCIA",
+       k.w_stadku_od AS "LOWI OD"
+FROM kocury k
+JOIN bandy b ON b.nr_bandy = k.nr_bandy
+JOIN v_statystyki_band v ON v.nazwa_bandy = b.nazwa
+WHERE k.pseudo = upper('PLACEK');
+ PSEUDONIM | IMIE  | FUNKCJA | ZJADA | GRANICE SPOZYCIA |  LOWI OD   
+-----------+-------+---------+-------+------------------+------------
+ PLACEK    | JACEK | LOWCZY  |    67 | OD 24 DO 72      | 2008-12-01
+(1 row)
+
+SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+FROM kocury k
+WHERE (SELECT COUNT(DISTINCT m.przydzial_myszy + COALESCE(m.myszy_extra, 0))
+       FROM kocury m
+       WHERE m.przydzial_myszy + COALESCE(m.myszy_extra, 0)
+             >= k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) <= 6
+ORDER BY 2 DESC, 1;
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ RAFA   |    65
+ SZYBKA |    65
+(7 rows)
+
+SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+FROM kocury k
+WHERE k.przydzial_myszy + COALESCE(k.myszy_extra, 0) IN (
+  SELECT DISTINCT przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada
+  FROM kocury
+  ORDER BY zjada DESC
+  LIMIT 6)
+ORDER BY 2 DESC, 1;
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ RAFA   |    65
+ SZYBKA |    65
+(7 rows)
+
+SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+FROM kocury k
+JOIN kocury m ON m.przydzial_myszy + COALESCE(m.myszy_extra, 0)
+                 >= k.przydzial_myszy + COALESCE(k.myszy_extra, 0)
+GROUP BY k.pseudo, k.przydzial_myszy, k.myszy_extra
+HAVING COUNT(DISTINCT m.przydzial_myszy + COALESCE(m.myszy_extra, 0)) <= 6
+ORDER BY 2 DESC, 1;
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ RAFA   |    65
+ SZYBKA |    65
+(7 rows)
+
+SELECT pseudo AS "PSEUDO", zjada AS "ZJADA"
+FROM (
+  SELECT pseudo, przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada,
+         DENSE_RANK() OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC)
+           AS miejsce
+  FROM kocury
+) t
+WHERE miejsce <= 6
+ORDER BY 2 DESC, 1;
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ RAFA   |    65
+ SZYBKA |    65
+(7 rows)
+
+CREATE OR REPLACE TEMP VIEW v_bandy_funkcje AS
+SELECT b.nazwa,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'SZEFUNIO') AS szefunio,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'BANDZIOR') AS bandzior,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'LOWCZY') AS lowczy,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'LAPACZ') AS lapacz,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'KOT') AS kot,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'MILUSIA') AS milusia,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'DZIELCZY') AS dzielczy,
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) FILTER (WHERE k.funkcja = 'HONOROWA') AS honorowa
+FROM bandy b
+LEFT JOIN kocury k ON k.nr_bandy = b.nr_bandy
+GROUP BY b.nr_bandy, b.nazwa;
+CREATE VIEW
+SELECT * FROM v_bandy_funkcje ORDER BY nazwa;
+      nazwa      | szefunio | bandzior | lowczy | lapacz | kot | milusia | dzielczy | honorowa 
+-----------------+----------+----------+--------+--------+-----+---------+----------+----------
+ BIALI LOWCY     |          |       88 |     61 |        |  43 |      55 |          |         
+ CZARNI RYCERZE  |          |       93 |    132 |     56 |     |      52 |          |         
+ LACIACI MYSLIWI |          |          |     65 |    102 |  80 |         |          |         
+ ROCKERSI        |          |          |        |        |     |         |          |         
+ SZEFOSTWO       |      136 |          |        |        |     |     136 |       50 |         
+(5 rows)
+
+SELECT v.nazwa AS "NAZWA", u.funkcja AS "FUNKCJA", u.zjada AS "ZJADA"
+FROM v_bandy_funkcje v
+CROSS JOIN LATERAL (VALUES
+  ('SZEFUNIO', v.szefunio), ('BANDZIOR', v.bandzior), ('LOWCZY', v.lowczy),
+  ('LAPACZ', v.lapacz), ('KOT', v.kot), ('MILUSIA', v.milusia),
+  ('DZIELCZY', v.dzielczy), ('HONOROWA', v.honorowa)
+) AS u(funkcja, zjada)
+WHERE u.zjada IS NOT NULL
+ORDER BY 1, 2;
+      NAZWA      | FUNKCJA  | ZJADA 
+-----------------+----------+-------
+ BIALI LOWCY     | BANDZIOR |    88
+ BIALI LOWCY     | KOT      |    43
+ BIALI LOWCY     | LOWCZY   |    61
+ BIALI LOWCY     | MILUSIA  |    55
+ CZARNI RYCERZE  | BANDZIOR |    93
+ CZARNI RYCERZE  | LAPACZ   |    56
+ CZARNI RYCERZE  | LOWCZY   |   132
+ CZARNI RYCERZE  | MILUSIA  |    52
+ LACIACI MYSLIWI | KOT      |    80
+ LACIACI MYSLIWI | LAPACZ   |   102
+ LACIACI MYSLIWI | LOWCZY   |    65
+ SZEFOSTWO       | DZIELCZY |    50
+ SZEFOSTWO       | MILUSIA  |   136
+ SZEFOSTWO       | SZEFUNIO |   136
+(14 rows)
+
+SELECT v.nazwa AS "NAZWA", u.funkcja AS "FUNKCJA", u.zjada AS "ZJADA"
+FROM v_bandy_funkcje v
+CROSS JOIN LATERAL (VALUES
+  ('SZEFUNIO', v.szefunio), ('BANDZIOR', v.bandzior), ('LOWCZY', v.lowczy),
+  ('LAPACZ', v.lapacz), ('KOT', v.kot), ('MILUSIA', v.milusia),
+  ('DZIELCZY', v.dzielczy), ('HONOROWA', v.honorowa)
+) AS u(funkcja, zjada)
+ORDER BY 1, 2;
+      NAZWA      | FUNKCJA  | ZJADA 
+-----------------+----------+-------
+ BIALI LOWCY     | BANDZIOR |    88
+ BIALI LOWCY     | DZIELCZY |      
+ BIALI LOWCY     | HONOROWA |      
+ BIALI LOWCY     | KOT      |    43
+ BIALI LOWCY     | LAPACZ   |      
+ BIALI LOWCY     | LOWCZY   |    61
+ BIALI LOWCY     | MILUSIA  |    55
+ BIALI LOWCY     | SZEFUNIO |      
+ CZARNI RYCERZE  | BANDZIOR |    93
+ CZARNI RYCERZE  | DZIELCZY |      
+ CZARNI RYCERZE  | HONOROWA |      
+ CZARNI RYCERZE  | KOT      |      
+ CZARNI RYCERZE  | LAPACZ   |    56
+ CZARNI RYCERZE  | LOWCZY   |   132
+ CZARNI RYCERZE  | MILUSIA  |    52
+ CZARNI RYCERZE  | SZEFUNIO |      
+ LACIACI MYSLIWI | BANDZIOR |      
+ LACIACI MYSLIWI | DZIELCZY |      
+ LACIACI MYSLIWI | HONOROWA |      
+ LACIACI MYSLIWI | KOT      |    80
+ LACIACI MYSLIWI | LAPACZ   |   102
+ LACIACI MYSLIWI | LOWCZY   |    65
+ LACIACI MYSLIWI | MILUSIA  |      
+ LACIACI MYSLIWI | SZEFUNIO |      
+ ROCKERSI        | BANDZIOR |      
+ ROCKERSI        | DZIELCZY |      
+ ROCKERSI        | HONOROWA |      
+ ROCKERSI        | KOT      |      
+ ROCKERSI        | LAPACZ   |      
+ ROCKERSI        | LOWCZY   |      
+ ROCKERSI        | MILUSIA  |      
+ ROCKERSI        | SZEFUNIO |      
+ SZEFOSTWO       | BANDZIOR |      
+ SZEFOSTWO       | DZIELCZY |    50
+ SZEFOSTWO       | HONOROWA |      
+ SZEFOSTWO       | KOT      |      
+ SZEFOSTWO       | LAPACZ   |      
+ SZEFOSTWO       | LOWCZY   |      
+ SZEFOSTWO       | MILUSIA  |   136
+ SZEFOSTWO       | SZEFUNIO |   136
+(40 rows)
+
+CREATE OR REPLACE TEMP VIEW v_szefostwo AS
+SELECT pseudo, imie, plec, funkcja, szef, w_stadku_od,
+       przydzial_myszy, myszy_extra, nr_bandy
+FROM kocury
+WHERE nr_bandy = 1
+WITH CHECK OPTION;
+CREATE VIEW
+SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+FROM v_szefostwo ORDER BY pseudo;
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ LOLA   | MICKA   | MILUSIA  |              25 |          47 | 2009-10-14
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             103 |          33 | 2002-01-01
+(4 rows)
+
+BEGIN;
+BEGIN
+UPDATE v_szefostwo SET przydzial_myszy = 120 WHERE pseudo = 'TYGRYS';
+UPDATE 1
+INSERT INTO v_szefostwo (pseudo, imie, plec, funkcja, szef, w_stadku_od,
+                         przydzial_myszy, nr_bandy)
+VALUES ('FELUS', 'FELIKS', 'D', 'KOT', 'TYGRYS', DATE '2012-02-02', 45, 1);
+INSERT 0 1
+DELETE FROM v_szefostwo WHERE pseudo = 'LOLA';
+DELETE 1
+SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+FROM v_szefostwo ORDER BY pseudo;
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ FELUS  | FELIKS  | KOT      |              45 |             | 2012-02-02
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             120 |          33 | 2002-01-01
+(4 rows)
+
+ROLLBACK;
+ROLLBACK
+SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+FROM v_szefostwo ORDER BY pseudo;
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ LOLA   | MICKA   | MILUSIA  |              25 |          47 | 2009-10-14
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             103 |          33 | 2002-01-01
+(4 rows)
+
+BEGIN;
+BEGIN
+UPDATE v_szefostwo SET przydzial_myszy = 120 WHERE pseudo = 'TYGRYS';
+UPDATE 1
+UPDATE v_szefostwo SET nr_bandy = 2 WHERE pseudo = 'BOLEK';
+ERROR:  new row violates check option for view "v_szefostwo"
+DETAIL:  Failing row contains (CHYTRY, M, BOLEK, DZIELCZY, TYGRYS, 2002-05-05, 50, null, 2).
+SELECT pseudo, przydzial_myszy, nr_bandy FROM v_szefostwo ORDER BY pseudo;
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK;
+ROLLBACK
+SELECT CASE WHEN GROUPING(b.nazwa) = 1 THEN 'CALE STADO' ELSE b.nazwa END
+         AS "NAZWA_BANDY",
+       CASE WHEN GROUPING(k.funkcja) = 1 THEN 'WSZYSTKIE' ELSE k.funkcja END
+         AS "FUNKCJA",
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) AS "ZJADA",
+       GROUPING(b.nazwa) AS "GR_BANDY", GROUPING(k.funkcja) AS "GR_FUNKCJI"
+FROM kocury k
+JOIN bandy b ON b.nr_bandy = k.nr_bandy
+GROUP BY ROLLUP (b.nazwa, k.funkcja)
+ORDER BY GROUPING(b.nazwa), b.nazwa, GROUPING(k.funkcja), k.funkcja;
+   NAZWA_BANDY   |  FUNKCJA  | ZJADA | GR_BANDY | GR_FUNKCJI 
+-----------------+-----------+-------+----------+------------
+ BIALI LOWCY     | BANDZIOR  |    88 |        0 |          0
+ BIALI LOWCY     | KOT       |    43 |        0 |          0
+ BIALI LOWCY     | LOWCZY    |    61 |        0 |          0
+ BIALI LOWCY     | MILUSIA   |    55 |        0 |          0
+ BIALI LOWCY     | WSZYSTKIE |   247 |        0 |          1
+ CZARNI RYCERZE  | BANDZIOR  |    93 |        0 |          0
+ CZARNI RYCERZE  | LAPACZ    |    56 |        0 |          0
+ CZARNI RYCERZE  | LOWCZY    |   132 |        0 |          0
+ CZARNI RYCERZE  | MILUSIA   |    52 |        0 |          0
+ CZARNI RYCERZE  | WSZYSTKIE |   333 |        0 |          1
+ LACIACI MYSLIWI | KOT       |    80 |        0 |          0
+ LACIACI MYSLIWI | LAPACZ    |   102 |        0 |          0
+ LACIACI MYSLIWI | LOWCZY    |    65 |        0 |          0
+ LACIACI MYSLIWI | WSZYSTKIE |   247 |        0 |          1
+ SZEFOSTWO       | DZIELCZY  |    50 |        0 |          0
+ SZEFOSTWO       | MILUSIA   |   136 |        0 |          0
+ SZEFOSTWO       | SZEFUNIO  |   136 |        0 |          0
+ SZEFOSTWO       | WSZYSTKIE |   322 |        0 |          1
+ CALE STADO      | WSZYSTKIE |  1149 |        1 |          1
+(19 rows)
+
+SELECT b.nazwa AS "NAZWA",
+       COALESCE(string_agg(k.pseudo, ', ' ORDER BY k.pseudo), 'BRAK') AS "SKLAD"
+FROM bandy b
+LEFT JOIN kocury k ON k.nr_bandy = b.nr_bandy
+GROUP BY b.nr_bandy, b.nazwa
+ORDER BY b.nazwa;
+      NAZWA      |               SKLAD               
+-----------------+-----------------------------------
+ BIALI LOWCY     | KURKA, PUSZYSTA, ZERO, ZOMBI
+ CZARNI RYCERZE  | LASKA, LYSY, PLACEK, RURA, SZYBKA
+ LACIACI MYSLIWI | DAMA, MALY, MAN, RAFA, UCHO
+ ROCKERSI        | BRAK
+ SZEFOSTWO       | BOLEK, LOLA, MALA, TYGRYS
+(5 rows)
+
+SELECT NTILE(4) OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC, pseudo)
+         AS "KWARTYL",
+       pseudo AS "PSEUDO", przydzial_myszy + COALESCE(myszy_extra, 0) AS "ZJADA"
+FROM kocury
+ORDER BY 1, 3 DESC, 2;
+ KWARTYL |  PSEUDO  | ZJADA 
+---------+----------+-------
+       1 | TYGRYS   |   136
+       1 | LYSY     |    93
+       1 | ZOMBI    |    88
+       1 | LOLA     |    72
+       1 | PLACEK   |    67
+       2 | RAFA     |    65
+       2 | SZYBKA   |    65
+       2 | MALA     |    64
+       2 | KURKA    |    61
+       2 | RURA     |    56
+       3 | PUSZYSTA |    55
+       3 | LASKA    |    52
+       3 | DAMA     |    51
+       3 | MAN      |    51
+       4 | BOLEK    |    50
+       4 | ZERO     |    43
+       4 | MALY     |    40
+       4 | UCHO     |    40
+(18 rows)
+
+SELECT LEAST(floor(pr * 4)::int + 1, 4) AS "KWARTYL", pseudo AS "PSEUDO",
+       zjada AS "ZJADA", round(pr::numeric, 4) AS "PERCENT_RANK"
+FROM (
+  SELECT pseudo, przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada,
+         PERCENT_RANK() OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC)
+           AS pr
+  FROM kocury
+) t
+ORDER BY 1, 3 DESC, 2;
+ KWARTYL |  PSEUDO  | ZJADA | PERCENT_RANK 
+---------+----------+-------+--------------
+       1 | TYGRYS   |   136 |       0.0000
+       1 | LYSY     |    93 |       0.0588
+       1 | ZOMBI    |    88 |       0.1176
+       1 | LOLA     |    72 |       0.1765
+       1 | PLACEK   |    67 |       0.2353
+       2 | RAFA     |    65 |       0.2941
+       2 | SZYBKA   |    65 |       0.2941
+       2 | MALA     |    64 |       0.4118
+       2 | KURKA    |    61 |       0.4706
+       3 | RURA     |    56 |       0.5294
+       3 | PUSZYSTA |    55 |       0.5882
+       3 | LASKA    |    52 |       0.6471
+       3 | DAMA     |    51 |       0.7059
+       3 | MAN      |    51 |       0.7059
+       4 | BOLEK    |    50 |       0.8235
+       4 | ZERO     |    43 |       0.8824
+       4 | MALY     |    40 |       0.9412
+       4 | UCHO     |    40 |       0.9412
+(18 rows)
+
+WITH z_kocurami AS (
+  SELECT DISTINCT wk.imie_wroga
+  FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  WHERE k.plec = 'M'
+), z_kotkami AS (
+  SELECT DISTINCT wk.imie_wroga
+  FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  WHERE k.plec = 'D'
+)
+SELECT w.imie_wroga AS "IMIE_WROGA", w.gatunek AS "GATUNEK",
+       CASE WHEN m.imie_wroga IS NOT NULL THEN 'T' END AS "Z_KOCURAMI",
+       CASE WHEN d.imie_wroga IS NOT NULL THEN 'T' END AS "Z_KOTKAMI"
+FROM z_kocurami m
+FULL JOIN z_kotkami d ON d.imie_wroga = m.imie_wroga
+JOIN wrogowie w ON w.imie_wroga = COALESCE(m.imie_wroga, d.imie_wroga)
+ORDER BY 1;
+   IMIE_WROGA   | GATUNEK  | Z_KOCURAMI | Z_KOTKAMI 
+----------------+----------+------------+-----------
+ BAZYLI         | KOGUT    | T          | 
+ BETHOVEN       | PIES     | T          | 
+ BUREK          | PIES     |            | T
+ CHYTRUSEK      | LIS      | T          | T
+ DZIKI BILL     | PIES     | T          | T
+ GLUPIA ZOSKA   | CZLOWIEK |            | T
+ KAZIO          | CZLOWIEK | T          | T
+ REKSIO         | PIES     | T          | 
+ SMUKLA         | SOSNA    |            | T
+ SWAWOLNY DYZIO | CZLOWIEK | T          | T
+(10 rows)
+
+SELECT wk.imie_wroga AS "IMIE_WROGA"
+FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+WHERE k.plec = 'M'
+INTERSECT
+SELECT wk.imie_wroga
+FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+WHERE k.plec = 'D'
+ORDER BY 1;
+   IMIE_WROGA   
+----------------
+ CHYTRUSEK
+ DZIKI BILL
+ KAZIO
+ SWAWOLNY DYZIO
+(4 rows)
+
+SELECT to_char(k.w_stadku_od, 'YYYY') ||
+         CASE WHEN EXTRACT(MONTH FROM k.w_stadku_od) <= 6 THEN '/1' ELSE '/2' END
+         AS "POLROCZE",
+       k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+FROM kocury k
+WHERE (SELECT COUNT(*)
+       FROM kocury m
+       WHERE EXTRACT(YEAR FROM m.w_stadku_od) = EXTRACT(YEAR FROM k.w_stadku_od)
+         AND (EXTRACT(MONTH FROM m.w_stadku_od) <= 6)
+             = (EXTRACT(MONTH FROM k.w_stadku_od) <= 6)
+         AND m.przydzial_myszy + COALESCE(m.myszy_extra, 0)
+             > k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) < 2
+ORDER BY 1, 3 DESC, 2;
+ POLROCZE |  PSEUDO  | ZJADA 
+----------+----------+-------
+ 2002/1   | TYGRYS   |   136
+ 2002/1   | BOLEK    |    50
+ 2004/1   | ZOMBI    |    88
+ 2006/2   | LYSY     |    93
+ 2006/2   | RAFA     |    65
+ 2006/2   | SZYBKA   |    65
+ 2008/1   | KURKA    |    61
+ 2008/1   | LASKA    |    52
+ 2008/2   | PLACEK   |    67
+ 2008/2   | DAMA     |    51
+ 2008/2   | MAN      |    51
+ 2009/2   | LOLA     |    72
+ 2009/2   | RURA     |    56
+ 2010/1   | ZERO     |    43
+ 2010/2   | PUSZYSTA |    55
+ 2011/1   | MALY     |    40
+ 2011/1   | UCHO     |    40
+(17 rows)
+
+WITH koty AS (
+  SELECT to_char(w_stadku_od, 'YYYY') ||
+           CASE WHEN EXTRACT(MONTH FROM w_stadku_od) <= 6 THEN '/1' ELSE '/2' END
+           AS polrocze,
+         pseudo, przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada
+  FROM kocury
+), ranking AS (
+  SELECT polrocze, pseudo, zjada,
+         RANK() OVER (PARTITION BY polrocze ORDER BY zjada DESC) AS miejsce
+  FROM koty
+)
+SELECT polrocze AS "POLROCZE", miejsce AS "MIEJSCE", pseudo AS "PSEUDO",
+       zjada AS "ZJADA"
+FROM ranking
+WHERE miejsce <= 2
+ORDER BY 1, 2, 3;
+ POLROCZE | MIEJSCE |  PSEUDO  | ZJADA 
+----------+---------+----------+-------
+ 2002/1   |       1 | TYGRYS   |   136
+ 2002/1   |       2 | BOLEK    |    50
+ 2004/1   |       1 | ZOMBI    |    88
+ 2006/2   |       1 | LYSY     |    93
+ 2006/2   |       2 | RAFA     |    65
+ 2006/2   |       2 | SZYBKA   |    65
+ 2008/1   |       1 | KURKA    |    61
+ 2008/1   |       2 | LASKA    |    52
+ 2008/2   |       1 | PLACEK   |    67
+ 2008/2   |       2 | DAMA     |    51
+ 2008/2   |       2 | MAN      |    51
+ 2009/2   |       1 | LOLA     |    72
+ 2009/2   |       2 | RURA     |    56
+ 2010/1   |       1 | ZERO     |    43
+ 2010/2   |       1 | PUSZYSTA |    55
+ 2011/1   |       1 | MALY     |    40
+ 2011/1   |       1 | UCHO     |    40
+(17 rows)
+
+SELECT b.nazwa AS "NAZWA", to_char(k.w_stadku_od, 'YYYY"/Q"Q') AS "KWARTAL",
+       k.w_stadku_od AS "W_STADKU_OD", k.pseudo AS "PSEUDO",
+       k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA",
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) OVER (
+         PARTITION BY b.nr_bandy, date_trunc('quarter', k.w_stadku_od)
+         ORDER BY k.w_stadku_od, k.pseudo
+         ROWS UNBOUNDED PRECEDING) AS "NARASTAJACO",
+       SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) OVER (
+         PARTITION BY b.nr_bandy
+         ORDER BY k.w_stadku_od, k.pseudo
+         ROWS UNBOUNDED PRECEDING) AS "NARASTAJACO W BANDZIE"
+FROM kocury k
+JOIN bandy b ON b.nr_bandy = k.nr_bandy
+ORDER BY 1, 3, 4;
+      NAZWA      | KWARTAL | W_STADKU_OD |  PSEUDO  | ZJADA | NARASTAJACO | NARASTAJACO W BANDZIE 
+-----------------+---------+-------------+----------+-------+-------------+-----------------------
+ BIALI LOWCY     | 2004/Q1 | 2004-03-16  | ZOMBI    |    88 |          88 |                    88
+ BIALI LOWCY     | 2008/Q1 | 2008-01-01  | KURKA    |    61 |          61 |                   149
+ BIALI LOWCY     | 2010/Q1 | 2010-03-01  | ZERO     |    43 |          43 |                   192
+ BIALI LOWCY     | 2010/Q4 | 2010-11-18  | PUSZYSTA |    55 |          55 |                   247
+ CZARNI RYCERZE  | 2006/Q3 | 2006-07-21  | SZYBKA   |    65 |          65 |                    65
+ CZARNI RYCERZE  | 2006/Q3 | 2006-08-15  | LYSY     |    93 |         158 |                   158
+ CZARNI RYCERZE  | 2008/Q1 | 2008-02-01  | LASKA    |    52 |          52 |                   210
+ CZARNI RYCERZE  | 2008/Q4 | 2008-12-01  | PLACEK   |    67 |          67 |                   277
+ CZARNI RYCERZE  | 2009/Q3 | 2009-09-01  | RURA     |    56 |          56 |                   333
+ LACIACI MYSLIWI | 2006/Q4 | 2006-10-15  | RAFA     |    65 |          65 |                    65
+ LACIACI MYSLIWI | 2008/Q3 | 2008-07-12  | MAN      |    51 |          51 |                   116
+ LACIACI MYSLIWI | 2008/Q4 | 2008-11-01  | DAMA     |    51 |          51 |                   167
+ LACIACI MYSLIWI | 2011/Q1 | 2011-01-01  | UCHO     |    40 |          40 |                   207
+ LACIACI MYSLIWI | 2011/Q2 | 2011-05-15  | MALY     |    40 |          40 |                   247
+ SZEFOSTWO       | 2002/Q1 | 2002-01-01  | TYGRYS   |   136 |         136 |                   136
+ SZEFOSTWO       | 2002/Q2 | 2002-05-05  | BOLEK    |    50 |          50 |                   186
+ SZEFOSTWO       | 2006/Q3 | 2006-09-17  | MALA     |    64 |          64 |                   250
+ SZEFOSTWO       | 2009/Q4 | 2009-10-14  | LOLA     |    72 |          72 |                   322
+(18 rows)
+
+SELECT funkcja AS "FUNKCJA", w_stadku_od AS "W_STADKU_OD", pseudo AS "PSEUDO",
+       przydzial_myszy + COALESCE(myszy_extra, 0) AS "ZJADA",
+       round(AVG(przydzial_myszy + COALESCE(myszy_extra, 0)) OVER okno, 2)
+         AS "SREDNIA_365",
+       COUNT(*) OVER okno AS "KOTY_W_OKNIE"
+FROM kocury
+WINDOW okno AS (
+  PARTITION BY funkcja
+  ORDER BY w_stadku_od
+  RANGE BETWEEN INTERVAL '364 days' PRECEDING AND CURRENT ROW)
+ORDER BY 1, 2, 3;
+ FUNKCJA  | W_STADKU_OD |  PSEUDO  | ZJADA | SREDNIA_365 | KOTY_W_OKNIE 
+----------+-------------+----------+-------+-------------+--------------
+ BANDZIOR | 2004-03-16  | ZOMBI    |    88 |       88.00 |            1
+ BANDZIOR | 2006-08-15  | LYSY     |    93 |       93.00 |            1
+ DZIELCZY | 2002-05-05  | BOLEK    |    50 |       50.00 |            1
+ KOT      | 2010-03-01  | ZERO     |    43 |       43.00 |            1
+ KOT      | 2011-01-01  | UCHO     |    40 |       41.50 |            2
+ KOT      | 2011-05-15  | MALY     |    40 |       40.00 |            2
+ LAPACZ   | 2008-07-12  | MAN      |    51 |       51.00 |            1
+ LAPACZ   | 2008-11-01  | DAMA     |    51 |       51.00 |            2
+ LAPACZ   | 2009-09-01  | RURA     |    56 |       53.50 |            2
+ LOWCZY   | 2006-07-21  | SZYBKA   |    65 |       65.00 |            1
+ LOWCZY   | 2006-10-15  | RAFA     |    65 |       65.00 |            2
+ LOWCZY   | 2008-01-01  | KURKA    |    61 |       61.00 |            1
+ LOWCZY   | 2008-12-01  | PLACEK   |    67 |       64.00 |            2
+ MILUSIA  | 2006-09-17  | MALA     |    64 |       64.00 |            1
+ MILUSIA  | 2008-02-01  | LASKA    |    52 |       52.00 |            1
+ MILUSIA  | 2009-10-14  | LOLA     |    72 |       72.00 |            1
+ MILUSIA  | 2010-11-18  | PUSZYSTA |    55 |       55.00 |            1
+ SZEFUNIO | 2002-01-01  | TYGRYS   |   136 |      136.00 |            1
+(18 rows)
+

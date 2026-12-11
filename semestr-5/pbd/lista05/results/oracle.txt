@@ -1,0 +1,585 @@
+BANNER_FULL
+------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+
+1 row selected.
+
+
+DATA_WYKON
+----------
+2026-12-11
+
+1 row selected.
+
+SQL> @@oracle-01_queries.sql
+SQL> -- Lista 5 - Oracle, zadania 5-13
+SQL> -- &pseudo i &&n sa podstawiane przez SQL*Plus / SQL Developer; jesli nie
+SQL> -- zdefiniowano ich wczesniej (DEFINE), klient pyta o wartosc.
+SQL> 
+SQL> -- Zadanie 5
+SQL> -- Statystyki dotycza przydzialu podstawowego, jak w przykladzie.
+SQL> -- Na koncie kursowym (bez CREATE VIEW) wynik daje samo zapytanie z definicji.
+SQL> CREATE OR REPLACE VIEW v_statystyki_band
+  2    (nazwa_bandy, sre_spoz, max_spoz, min_spoz, koty, koty_z_dod) AS
+  3  SELECT b.nazwa, ROUND(AVG(k.przydzial_myszy), 2), MAX(k.przydzial_myszy),
+  4         MIN(k.przydzial_myszy), COUNT(*), COUNT(k.myszy_extra)
+  5  FROM bandy b
+  6  JOIN kocury k ON k.nr_bandy = b.nr_bandy
+  7  GROUP BY b.nr_bandy, b.nazwa;
+
+View created.
+
+SQL> 
+SQL> SELECT * FROM v_statystyki_band ORDER BY nazwa_bandy;
+
+NAZWA_BANDY       SRE_SPOZ   MAX_SPOZ   MIN_SPOZ       KOTY KOTY_Z_DOD
+--------------- ---------- ---------- ---------- ---------- ----------
+BIALI LOWCY          49.75         75         20          4          2
+CZARNI RYCERZE        56.8         72         24          5          2
+LACIACI MYSLIWI       49.4         65         40          5          0
+SZEFOSTWO               50        103         22          4          3
+
+4 rows selected.
+
+SQL> 
+SQL> SELECT k.pseudo AS "PSEUDONIM", k.imie AS "IMIE", k.funkcja AS "FUNKCJA",
+  2         k.przydzial_myszy AS "ZJADA",
+  3         'OD ' || v.min_spoz || ' DO ' || v.max_spoz AS "GRANICE SPOZYCIA",
+  4         k.w_stadku_od AS "LOWI OD"
+  5  FROM kocury k
+  6  JOIN bandy b ON b.nr_bandy = k.nr_bandy
+  7  JOIN v_statystyki_band v ON v.nazwa_bandy = b.nazwa
+  8  WHERE k.pseudo = UPPER('&pseudo');
+
+PSEUDONIM       IMIE            FUNKCJA         ZJADA GRANICE SPOZYCIA LOWI OD
+--------------- --------------- ---------- ---------- ---------------- ----------
+PLACEK          JACEK           LOWCZY             67 OD 24 DO 72      2008-12-01
+
+1 row selected.
+
+SQL> 
+SQL> -- Zadanie 6
+SQL> -- Miejsce = liczba roznych wartosci spozycia >= spozyciu kota, wiec koty
+SQL> -- o rownym spozyciu dziela miejsce. &&n pyta o wartosc tylko raz.
+SQL> 
+SQL> -- Zadanie 6a: podzapytanie skorelowane
+SQL> SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+  2  FROM kocury k
+  3  WHERE (SELECT COUNT(DISTINCT m.przydzial_myszy + COALESCE(m.myszy_extra, 0))
+  4         FROM kocury m
+  5         WHERE m.przydzial_myszy + COALESCE(m.myszy_extra, 0)
+  6               >= k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) <= &&n
+  7  ORDER BY 2 DESC, 1;
+
+PSEUDO               ZJADA
+--------------- ----------
+TYGRYS                 136
+LYSY                    93
+ZOMBI                   88
+LOLA                    72
+PLACEK                  67
+RAFA                    65
+SZYBKA                  65
+
+7 rows selected.
+
+SQL> 
+SQL> -- Zadanie 6b: ROWNUM
+SQL> -- ROWNUM jest nadawany przed ORDER BY, dlatego sortowanie jest w podzapytaniu.
+SQL> SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+  2  FROM kocury k
+  3  WHERE k.przydzial_myszy + COALESCE(k.myszy_extra, 0) IN (
+  4    SELECT zjada
+  5    FROM (SELECT DISTINCT przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada
+  6          FROM kocury
+  7          ORDER BY zjada DESC)
+  8    WHERE ROWNUM <= &&n)
+  9  ORDER BY 2 DESC, 1;
+
+PSEUDO               ZJADA
+--------------- ----------
+TYGRYS                 136
+LYSY                    93
+ZOMBI                   88
+LOLA                    72
+PLACEK                  67
+RAFA                    65
+SZYBKA                  65
+
+7 rows selected.
+
+SQL> 
+SQL> -- Zadanie 6c: zlaczenie Kocury z Kocury
+SQL> SELECT k.pseudo AS "PSEUDO", k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS "ZJADA"
+  2  FROM kocury k
+  3  JOIN kocury m ON m.przydzial_myszy + COALESCE(m.myszy_extra, 0)
+  4                   >= k.przydzial_myszy + COALESCE(k.myszy_extra, 0)
+  5  GROUP BY k.pseudo, k.przydzial_myszy, k.myszy_extra
+  6  HAVING COUNT(DISTINCT m.przydzial_myszy + COALESCE(m.myszy_extra, 0)) <= &&n
+  7  ORDER BY 2 DESC, 1;
+
+PSEUDO               ZJADA
+--------------- ----------
+TYGRYS                 136
+LYSY                    93
+ZOMBI                   88
+LOLA                    72
+PLACEK                  67
+RAFA                    65
+SZYBKA                  65
+
+7 rows selected.
+
+SQL> 
+SQL> -- Zadanie 6d: funkcja analityczna
+SQL> SELECT pseudo AS "PSEUDO", zjada AS "ZJADA"
+  2  FROM (
+  3    SELECT pseudo, przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada,
+  4           DENSE_RANK() OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC)
+  5             AS miejsce
+  6    FROM kocury
+  7  )
+  8  WHERE miejsce <= &&n
+  9  ORDER BY 2 DESC, 1;
+
+PSEUDO               ZJADA
+--------------- ----------
+TYGRYS                 136
+LYSY                    93
+ZOMBI                   88
+LOLA                    72
+PLACEK                  67
+RAFA                    65
+SZYBKA                  65
+
+7 rows selected.
+
+SQL> 
+SQL> -- Zadanie 7
+SQL> -- PIVOT grupuje po pozostalej kolumnie (nazwa). LEFT JOIN zachowuje ROCKERSOW,
+SQL> -- a lista funkcji w IN musi byc stala, takze HONOROWA bez kotow.
+SQL> CREATE OR REPLACE VIEW v_bandy_funkcje AS
+  2  SELECT *
+  3  FROM (
+  4    SELECT b.nazwa, k.funkcja, k.przydzial_myszy + COALESCE(k.myszy_extra, 0) AS zjada
+  5    FROM bandy b
+  6    LEFT JOIN kocury k ON k.nr_bandy = b.nr_bandy
+  7  )
+  8  PIVOT (
+  9    SUM(zjada) FOR funkcja IN (
+ 10      'SZEFUNIO' AS szefunio, 'BANDZIOR' AS bandzior, 'LOWCZY' AS lowczy,
+ 11      'LAPACZ' AS lapacz, 'KOT' AS kot, 'MILUSIA' AS milusia,
+ 12      'DZIELCZY' AS dzielczy, 'HONOROWA' AS honorowa
+ 13    )
+ 14  );
+
+View created.
+
+SQL> 
+SQL> SELECT * FROM v_bandy_funkcje ORDER BY nazwa;
+
+NAZWA                 SZEFUNIO  BANDZIOR  LOWCZY  LAPACZ  KOT  MILUSIA  DZIELCZY  HONOROWA
+-------------------- --------- --------- ------- ------- ---- -------- --------- ---------
+BIALI LOWCY                           88      61           43       55
+CZARNI RYCERZE                        93     132      56            52
+LACIACI MYSLIWI                               65     102   80
+ROCKERSI
+SZEFOSTWO                  136                                     136        50
+
+5 rows selected.
+
+SQL> 
+SQL> -- Zadanie 8
+SQL> -- UNPIVOT domyslnie pomija komorki NULL (EXCLUDE NULLS): 14 wierszy.
+SQL> SELECT nazwa AS "NAZWA", funkcja AS "FUNKCJA", zjada AS "ZJADA"
+  2  FROM v_bandy_funkcje
+  3  UNPIVOT (
+  4    zjada FOR funkcja IN (
+  5      szefunio AS 'SZEFUNIO', bandzior AS 'BANDZIOR', lowczy AS 'LOWCZY',
+  6      lapacz AS 'LAPACZ', kot AS 'KOT', milusia AS 'MILUSIA',
+  7      dzielczy AS 'DZIELCZY', honorowa AS 'HONOROWA'
+  8    )
+  9  )
+ 10  ORDER BY 1, 2;
+
+NAZWA                FUNKCJA         ZJADA
+-------------------- ---------- ----------
+BIALI LOWCY          BANDZIOR           88
+BIALI LOWCY          KOT                43
+BIALI LOWCY          LOWCZY             61
+BIALI LOWCY          MILUSIA            55
+CZARNI RYCERZE       BANDZIOR           93
+CZARNI RYCERZE       LAPACZ             56
+CZARNI RYCERZE       LOWCZY            132
+CZARNI RYCERZE       MILUSIA            52
+LACIACI MYSLIWI      KOT                80
+LACIACI MYSLIWI      LAPACZ            102
+LACIACI MYSLIWI      LOWCZY             65
+SZEFOSTWO            DZIELCZY           50
+SZEFOSTWO            MILUSIA           136
+SZEFOSTWO            SZEFUNIO          136
+
+14 rows selected.
+
+SQL> 
+SQL> -- INCLUDE NULLS zachowuje kazda komorke: 5 band x 8 funkcji = 40 wierszy.
+SQL> SELECT nazwa AS "NAZWA", funkcja AS "FUNKCJA", zjada AS "ZJADA"
+  2  FROM v_bandy_funkcje
+  3  UNPIVOT INCLUDE NULLS (
+  4    zjada FOR funkcja IN (
+  5      szefunio AS 'SZEFUNIO', bandzior AS 'BANDZIOR', lowczy AS 'LOWCZY',
+  6      lapacz AS 'LAPACZ', kot AS 'KOT', milusia AS 'MILUSIA',
+  7      dzielczy AS 'DZIELCZY', honorowa AS 'HONOROWA'
+  8    )
+  9  )
+ 10  ORDER BY 1, 2;
+
+NAZWA                FUNKCJA         ZJADA
+-------------------- ---------- ----------
+BIALI LOWCY          BANDZIOR           88
+BIALI LOWCY          DZIELCZY
+BIALI LOWCY          HONOROWA
+BIALI LOWCY          KOT                43
+BIALI LOWCY          LAPACZ
+BIALI LOWCY          LOWCZY             61
+BIALI LOWCY          MILUSIA            55
+BIALI LOWCY          SZEFUNIO
+CZARNI RYCERZE       BANDZIOR           93
+CZARNI RYCERZE       DZIELCZY
+CZARNI RYCERZE       HONOROWA
+CZARNI RYCERZE       KOT
+CZARNI RYCERZE       LAPACZ             56
+CZARNI RYCERZE       LOWCZY            132
+CZARNI RYCERZE       MILUSIA            52
+CZARNI RYCERZE       SZEFUNIO
+LACIACI MYSLIWI      BANDZIOR
+LACIACI MYSLIWI      DZIELCZY
+LACIACI MYSLIWI      HONOROWA
+LACIACI MYSLIWI      KOT                80
+LACIACI MYSLIWI      LAPACZ            102
+LACIACI MYSLIWI      LOWCZY             65
+LACIACI MYSLIWI      MILUSIA
+LACIACI MYSLIWI      SZEFUNIO
+ROCKERSI             BANDZIOR
+ROCKERSI             DZIELCZY
+ROCKERSI             HONOROWA
+ROCKERSI             KOT
+ROCKERSI             LAPACZ
+ROCKERSI             LOWCZY
+ROCKERSI             MILUSIA
+ROCKERSI             SZEFUNIO
+SZEFOSTWO            BANDZIOR
+SZEFOSTWO            DZIELCZY           50
+SZEFOSTWO            HONOROWA
+SZEFOSTWO            KOT
+SZEFOSTWO            LAPACZ
+SZEFOSTWO            LOWCZY
+SZEFOSTWO            MILUSIA           136
+SZEFOSTWO            SZEFUNIO          136
+
+40 rows selected.
+
+SQL> 
+SQL> -- Zadanie 9
+SQL> -- v_szefostwo czyta jedna tabele bez agregacji i zachowuje klucz pseudo,
+SQL> -- wiec kazdy wiersz widoku odpowiada jednemu kotu i DML trafia do kocury.
+SQL> -- v_bandy_funkcje zawiera PIVOT, czyli grupowanie z SUM: wiersz widoku to
+SQL> -- suma wielu kotow, wiec Oracle odrzuca na nim DML: UPDATE kolumny
+SQL> -- wyliczanej konczy sie ORA-01733, a DELETE - ORA-01752.
+SQL> CREATE OR REPLACE VIEW v_szefostwo AS
+  2  SELECT pseudo, imie, plec, funkcja, szef, w_stadku_od,
+  3         przydzial_myszy, myszy_extra, nr_bandy
+  4  FROM kocury
+  5  WHERE nr_bandy = 1
+  6  WITH CHECK OPTION CONSTRAINT v_szefostwo_banda;
+
+View created.
+
+SQL> 
+SQL> SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+  2  FROM v_szefostwo ORDER BY pseudo;
+
+PSEUDO          IMIE            FUNKCJA    PRZYDZIAL_MYSZY MYSZY_EXTRA W_STADKU_OD
+--------------- --------------- ---------- --------------- ----------- -----------
+BOLEK           CHYTRY          DZIELCZY                50             2002-05-05
+LOLA            MICKA           MILUSIA                 25          47 2009-10-14
+MALA            RUDA            MILUSIA                 22          42 2006-09-17
+TYGRYS          MRUCZEK         SZEFUNIO               103          33 2002-01-01
+
+4 rows selected.
+
+SQL> 
+SQL> -- Transakcja zaczyna sie od SET TRANSACTION, zamiast niejawnie od DML.
+SQL> SET TRANSACTION NAME 'zadanie9';
+
+Transaction set.
+
+SQL> UPDATE v_szefostwo SET przydzial_myszy = 120 WHERE pseudo = 'TYGRYS';
+
+1 row updated.
+
+SQL> INSERT INTO v_szefostwo (pseudo, imie, plec, funkcja, szef, w_stadku_od,
+  2                           przydzial_myszy, nr_bandy)
+  3  VALUES ('FELUS', 'FELIKS', 'D', 'KOT', 'TYGRYS', DATE '2012-02-02', 45, 1);
+
+1 row created.
+
+SQL> DELETE FROM v_szefostwo WHERE pseudo = 'LOLA';
+
+1 row deleted.
+
+SQL> SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+  2  FROM v_szefostwo ORDER BY pseudo;
+
+PSEUDO          IMIE            FUNKCJA    PRZYDZIAL_MYSZY MYSZY_EXTRA W_STADKU_OD
+--------------- --------------- ---------- --------------- ----------- -----------
+BOLEK           CHYTRY          DZIELCZY                50             2002-05-05
+FELUS           FELIKS          KOT                     45             2012-02-02
+MALA            RUDA            MILUSIA                 22          42 2006-09-17
+TYGRYS          MRUCZEK         SZEFUNIO               120          33 2002-01-01
+
+4 rows selected.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> SELECT pseudo, imie, funkcja, przydzial_myszy, myszy_extra, w_stadku_od
+  2  FROM v_szefostwo ORDER BY pseudo;
+
+PSEUDO          IMIE            FUNKCJA    PRZYDZIAL_MYSZY MYSZY_EXTRA W_STADKU_OD
+--------------- --------------- ---------- --------------- ----------- -----------
+BOLEK           CHYTRY          DZIELCZY                50             2002-05-05
+LOLA            MICKA           MILUSIA                 25          47 2009-10-14
+MALA            RUDA            MILUSIA                 22          42 2006-09-17
+TYGRYS          MRUCZEK         SZEFUNIO               103          33 2002-01-01
+
+4 rows selected.
+
+SQL> 
+SQL> -- WITH CHECK OPTION odrzuca przeniesienie kota do innej bandy (ORA-01402).
+SQL> -- Oracle wycofuje tylko bledne polecenie: po obsluzeniu bledu transakcja
+SQL> -- trwa dalej i zachowuje wczesniejsza zmiane przydzialu TYGRYSA.
+SQL> SET SERVEROUTPUT ON
+SQL> SET TRANSACTION NAME 'zadanie9_check';
+
+Transaction set.
+
+SQL> UPDATE v_szefostwo SET przydzial_myszy = 120 WHERE pseudo = 'TYGRYS';
+
+1 row updated.
+
+SQL> DECLARE
+  2    naruszenie_check_option EXCEPTION;
+  3    PRAGMA EXCEPTION_INIT(naruszenie_check_option, -1402);
+  4  BEGIN
+  5    UPDATE v_szefostwo SET nr_bandy = 2 WHERE pseudo = 'BOLEK';
+  6    DBMS_OUTPUT.PUT_LINE('Zmiana bandy zostala przyjeta');
+  7  EXCEPTION
+  8    WHEN naruszenie_check_option THEN
+  9      DBMS_OUTPUT.PUT_LINE('Odrzucono: ' || SQLERRM);
+ 10  END;
+ 11  /
+Odrzucono: ORA-01402: view WITH CHECK OPTION where-clause violation
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT pseudo, przydzial_myszy, nr_bandy FROM v_szefostwo ORDER BY pseudo;
+
+PSEUDO          PRZYDZIAL_MYSZY   NR_BANDY
+--------------- --------------- ----------
+BOLEK                        50          1
+LOLA                         25          1
+MALA                         22          1
+TYGRYS                      120          1
+
+4 rows selected.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> -- Zadanie 10
+SQL> -- GROUPING odroznia wiersz podsumowania od wartosci NULL w danych.
+SQL> -- Kocury JOIN bandy pomija pusta bande ROCKERSI, jak w przykladzie.
+SQL> SELECT CASE WHEN GROUPING(b.nazwa) = 1 THEN 'CALE STADO' ELSE b.nazwa END
+  2           AS "NAZWA_BANDY",
+  3         CASE WHEN GROUPING(k.funkcja) = 1 THEN 'WSZYSTKIE' ELSE k.funkcja END
+  4           AS "FUNKCJA",
+  5         SUM(k.przydzial_myszy + COALESCE(k.myszy_extra, 0)) AS "ZJADA",
+  6         GROUPING(b.nazwa) AS "GR_BANDY", GROUPING(k.funkcja) AS "GR_FUNKCJI"
+  7  FROM kocury k
+  8  JOIN bandy b ON b.nr_bandy = k.nr_bandy
+  9  GROUP BY ROLLUP (b.nazwa, k.funkcja)
+ 10  ORDER BY GROUPING(b.nazwa), b.nazwa, GROUPING(k.funkcja), k.funkcja;
+
+NAZWA_BANDY     FUNKCJA         ZJADA   GR_BANDY GR_FUNKCJI
+--------------- ---------- ---------- ---------- ----------
+BIALI LOWCY     BANDZIOR           88          0          0
+BIALI LOWCY     KOT                43          0          0
+BIALI LOWCY     LOWCZY             61          0          0
+BIALI LOWCY     MILUSIA            55          0          0
+BIALI LOWCY     WSZYSTKIE         247          0          1
+CZARNI RYCERZE  BANDZIOR           93          0          0
+CZARNI RYCERZE  LAPACZ             56          0          0
+CZARNI RYCERZE  LOWCZY            132          0          0
+CZARNI RYCERZE  MILUSIA            52          0          0
+CZARNI RYCERZE  WSZYSTKIE         333          0          1
+LACIACI MYSLIWI KOT                80          0          0
+LACIACI MYSLIWI LAPACZ            102          0          0
+LACIACI MYSLIWI LOWCZY             65          0          0
+LACIACI MYSLIWI WSZYSTKIE         247          0          1
+SZEFOSTWO       DZIELCZY           50          0          0
+SZEFOSTWO       MILUSIA           136          0          0
+SZEFOSTWO       SZEFUNIO          136          0          0
+SZEFOSTWO       WSZYSTKIE         322          0          1
+CALE STADO      WSZYSTKIE        1149          1          1
+
+19 rows selected.
+
+SQL> 
+SQL> -- Zadanie 11
+SQL> -- Dla pustej bandy LISTAGG zwraca NULL, ktory COALESCE zamienia na BRAK.
+SQL> SELECT b.nazwa AS "NAZWA",
+  2         COALESCE(LISTAGG(k.pseudo, ', ') WITHIN GROUP (ORDER BY k.pseudo), 'BRAK')
+  3           AS "SKLAD"
+  4  FROM bandy b
+  5  LEFT JOIN kocury k ON k.nr_bandy = b.nr_bandy
+  6  GROUP BY b.nr_bandy, b.nazwa
+  7  ORDER BY b.nazwa;
+
+NAZWA                SKLAD
+-------------------- ----------------------------------------
+BIALI LOWCY          KURKA, PUSZYSTA, ZERO, ZOMBI
+CZARNI RYCERZE       LASKA, LYSY, PLACEK, RURA, SZYBKA
+LACIACI MYSLIWI      DAMA, MALY, MAN, RAFA, UCHO
+ROCKERSI             BRAK
+SZEFOSTWO            BOLEK, LOLA, MALA, TYGRYS
+
+5 rows selected.
+
+SQL> 
+SQL> -- Zadanie 12a: NTILE dzieli 18 kotow na grupy 5, 5, 4, 4 wedlug pozycji.
+SQL> SELECT NTILE(4) OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC, pseudo)
+  2           AS "KWARTYL",
+  3         pseudo AS "PSEUDO", przydzial_myszy + COALESCE(myszy_extra, 0) AS "ZJADA"
+  4  FROM kocury
+  5  ORDER BY 1, 3 DESC, 2;
+
+   KWARTYL PSEUDO               ZJADA
+---------- --------------- ----------
+         1 TYGRYS                 136
+         1 LYSY                    93
+         1 ZOMBI                   88
+         1 LOLA                    72
+         1 PLACEK                  67
+         2 RAFA                    65
+         2 SZYBKA                  65
+         2 MALA                    64
+         2 KURKA                   61
+         2 RURA                    56
+         3 PUSZYSTA                55
+         3 LASKA                   52
+         3 DAMA                    51
+         3 MAN                     51
+         4 BOLEK                   50
+         4 ZERO                    43
+         4 MALY                    40
+         4 UCHO                    40
+
+18 rows selected.
+
+SQL> 
+SQL> -- Zadanie 12b: PERCENT_RANK = (RANK - 1) / (liczba kotow - 1); kwartyl to
+SQL> -- przedzial [0; 0,25), [0,25; 0,5) itd. Remisy zawsze trafiaja razem.
+SQL> SELECT LEAST(FLOOR(pr * 4) + 1, 4) AS "KWARTYL", pseudo AS "PSEUDO",
+  2         zjada AS "ZJADA", ROUND(pr, 4) AS "PERCENT_RANK"
+  3  FROM (
+  4    SELECT pseudo, przydzial_myszy + COALESCE(myszy_extra, 0) AS zjada,
+  5           PERCENT_RANK() OVER (ORDER BY przydzial_myszy + COALESCE(myszy_extra, 0) DESC)
+  6             AS pr
+  7    FROM kocury
+  8  )
+  9  ORDER BY 1, 3 DESC, 2;
+
+   KWARTYL PSEUDO               ZJADA PERCENT_RANK
+---------- --------------- ---------- ------------
+         1 TYGRYS                 136            0
+         1 LYSY                    93        .0588
+         1 ZOMBI                   88        .1176
+         1 LOLA                    72        .1765
+         1 PLACEK                  67        .2353
+         2 RAFA                    65        .2941
+         2 SZYBKA                  65        .2941
+         2 MALA                    64        .4118
+         2 KURKA                   61        .4706
+         3 RURA                    56        .5294
+         3 PUSZYSTA                55        .5882
+         3 LASKA                   52        .6471
+         3 DAMA                    51        .7059
+         3 MAN                     51        .7059
+         4 BOLEK                   50        .8235
+         4 ZERO                    43        .8824
+         4 MALY                    40        .9412
+         4 UCHO                    40        .9412
+
+18 rows selected.
+
+SQL> 
+SQL> -- Zadanie 13
+SQL> -- FULL JOIN zachowuje wrogow tylko jednej grupy; gatunek z relacji wrogowie.
+SQL> WITH z_kocurami AS (
+  2    SELECT DISTINCT wk.imie_wroga
+  3    FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  4    WHERE k.plec = 'M'
+  5  ), z_kotkami AS (
+  6    SELECT DISTINCT wk.imie_wroga
+  7    FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  8    WHERE k.plec = 'D'
+  9  )
+ 10  SELECT w.imie_wroga AS "IMIE_WROGA", w.gatunek AS "GATUNEK",
+ 11         CASE WHEN m.imie_wroga IS NOT NULL THEN 'T' END AS "Z_KOCURAMI",
+ 12         CASE WHEN d.imie_wroga IS NOT NULL THEN 'T' END AS "Z_KOTKAMI"
+ 13  FROM z_kocurami m
+ 14  FULL JOIN z_kotkami d ON d.imie_wroga = m.imie_wroga
+ 15  JOIN wrogowie w ON w.imie_wroga = COALESCE(m.imie_wroga, d.imie_wroga)
+ 16  ORDER BY 1;
+
+IMIE_WROGA      GATUNEK         Z_KOCURAMI Z_KOTKAMI
+--------------- --------------- ---------- ---------
+BAZYLI          KOGUT           T
+BETHOVEN        PIES            T
+BUREK           PIES                       T
+CHYTRUSEK       LIS             T          T
+DZIKI BILL      PIES            T          T
+GLUPIA ZOSKA    CZLOWIEK                   T
+KAZIO           CZLOWIEK        T          T
+REKSIO          PIES            T
+SMUKLA          SOSNA                      T
+SWAWOLNY DYZIO  CZLOWIEK        T          T
+
+10 rows selected.
+
+SQL> 
+SQL> SELECT wk.imie_wroga AS "IMIE_WROGA"
+  2  FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  3  WHERE k.plec = 'M'
+  4  INTERSECT
+  5  SELECT wk.imie_wroga
+  6  FROM wrogowie_kocurow wk JOIN kocury k ON k.pseudo = wk.pseudo
+  7  WHERE k.plec = 'D'
+  8  ORDER BY 1;
+
+IMIE_WROGA
+---------------
+CHYTRUSEK
+DZIKI BILL
+KAZIO
+SWAWOLNY DYZIO
+
+4 rows selected.
+
