@@ -13,13 +13,26 @@ if ! docker ps --format '{{.Names}}' | grep -qx "$container"; then
     exit 1
 fi
 
+# Terminal size: read from the controlling tty so it also works when stdout is piped.
+read -r rows cols < <(stty size 2>/dev/null </dev/tty || echo "") || true
+cols="${cols:-${COLUMNS:-200}}"
+rows="${rows:-${LINES:-50}}"
+
+settings() {
+    cat "$here/_settings.sql"
+    echo "SET LINESIZE $cols"
+}
+
 if [[ $# -eq 0 ]]; then
-    exec docker exec -it "$container" bash -c "sqlplus $conn"
+    # sqlplus runs a start script and stays at the prompt (no EXIT in it).
+    settings | docker exec -i "$container" sh -c 'cat > /tmp/pbd_login.sql'
+    exec docker exec -it -e COLUMNS="$cols" -e LINES="$rows" "$container" \
+        bash -c "sqlplus $conn @/tmp/pbd_login.sql"
 fi
 
 src="$1"
 {
-    cat "$here/_settings.sql"
+    settings
     if [[ "$src" == "-" ]]; then cat; else cat "$src"; fi
     printf '\nEXIT\n'
 } | docker exec -i "$container" bash -c "sqlplus -s $conn"
