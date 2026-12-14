@@ -9,6 +9,9 @@ w SQLite po dostosowaniu składni dat; nie uruchamiano ich bezpośrednio w Oracl
 Przydział całkowity = `przydzial_myszy + COALESCE(myszy_extra, 0)`. Bez `COALESCE` kot z `myszy_extra IS NULL` ma
 przydział `NULL` i wypada z każdego porównania.
 
+Na podstawie porównania dawnych przykładów z rzeczywistą kartkówką 1 powstały też
+[ćwiczenia SQL](cwiczenia.md), z osobnym zestawem treningowym i wariantami zadań.
+
 ## Spis treści
 
 - [1. Bandy z co najmniej dwoma ponadprzeciętnymi kotami](#1-bandy-z-co-najmniej-dwoma-ponadprzeciętnymi-kotami)
