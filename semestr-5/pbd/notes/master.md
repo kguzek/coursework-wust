@@ -5,7 +5,7 @@ Wszystko w jednym miejscu, od podstaw do drzew. Przykłady i wyniki pochodzą z 
 
 Pozostałe notatki:
 
-- [przyklady-zadan.md](przyklady-zadan.md) – rozwiązane przykładowe zadania, w tym zadania ze zdjęć:
+- [przyklady-zadan.md](przyklady-zadan.md) – rozwiązane przykładowe zadania, m.in.:
   zestawienia incydentów, średnia z 10 poprzednich incydentów i analiza przyjęć do band,
 - [cwiczenia.md](cwiczenia.md) – trzy zadania treningowe z rozwiązaniami i wariantami, opracowane na podstawie przykładów i kartkówki 1,
 - [wzorce-zadan.md](wzorce-zadan.md) – katalog typów zadań z gotowymi zapytaniami,

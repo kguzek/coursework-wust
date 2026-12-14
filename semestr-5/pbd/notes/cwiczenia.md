@@ -3,8 +3,8 @@
 **Słowa kluczowe:** ćwiczenia, zadania treningowe, ekstrapolacja, pivot, CTE, średnia krocząca, LAG, LEAD, RANK, inne bandy, pierwszy incydent
 
 Punktem wyjścia są trzy wcześniejsze przykłady, rzeczywiste pytania z kartkówki 1 przekazane
-przez użytkownika oraz trzy nowe przykłady ze zdjęć
-([zadania 4–6](przyklady-zadan.md#4-incydenty-według-gatunku-roku-i-kategorii-wrogości-zdjęcie-1)).
+przez użytkownika oraz trzy nowe przykłady
+([zadania 4–6](przyklady-zadan.md#4-incydenty-według-gatunku-roku-i-kategorii-wrogości)).
 Poniższe pytania są **autorskim zestawem treningowym**, a nie znaną treścią kartkówki 2.
 Jedna kartkówka pozwala wskazać sensowne kierunki zmian, ale nie oszacować ich prawdopodobieństwa liczbowo.
 
@@ -37,7 +37,7 @@ Nie ma podstaw, żeby zakładać, że wystarczy podmiana liczb w przykładzie.
 
 ## 2. Jakich zmian oczekiwać w nowych przykładach
 
-| Nowy przykład ze zdjęcia | Co przede wszystkim opanować | Uzasadniona ekstrapolacja |
+| Nowy przykład | Co przede wszystkim opanować | Uzasadniona ekstrapolacja |
 | --- | --- | --- |
 | Gatunek × rok, liczba i średnia w kategoriach, zera dla braków | `CROSS JOIN`, `LEFT JOIN`, `COUNT/AVG(CASE ...)`, komplet par wymiarów | Raport po bandach zamiast gatunków, procent zamiast średniej, liczba różnych kotów zamiast incydentów |
 | Średnia z 10 poprzednich incydentów, CTE, agregacje i procenty | `AVG OVER`, `ROWS`, etapy `WITH`, właściwy mianownik procentu | Okno tej samej bandy/kota/gatunku, wybór pierwszego lub ostatniego incydentu spełniającego warunek |

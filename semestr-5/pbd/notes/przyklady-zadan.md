@@ -1,9 +1,8 @@
 # Przykładowe zadania
 
 Przykładowe zadania z rozwiązaniami. Przy zadaniach, których treść można rozumieć na kilka sposobów, jest zapisana
-przyjęta interpretacja. Zadania 1–3 sprawdzono w PostgreSQL na danych z `lista01`. Zadania 4–6 opracowano na podstawie zdjęć;
-różnice składni Oracle i PostgreSQL wskazano przy rozwiązaniach. Ich logikę i podane wyniki sprawdzono
-w SQLite po dostosowaniu składni dat; nie uruchamiano ich bezpośrednio w Oracle ani PostgreSQL.
+przyjęta interpretacja. Zadania 1–3 sprawdzono w PostgreSQL na danych z `lista01`. Zadania 4–6 sprawdzono w Oracle na danych z `lista01`
+(pliki w `../sandbox`); różnice składni Oracle i PostgreSQL wskazano przy rozwiązaniach.
 `COALESCE` działa w obu bazach, w Oracle można też użyć `NVL`.
 
 Przydział całkowity = `przydzial_myszy + COALESCE(myszy_extra, 0)`. Bez `COALESCE` kot z `myszy_extra IS NULL` ma
@@ -17,9 +16,9 @@ Na podstawie porównania dawnych przykładów z rzeczywistą kartkówką 1 powst
 - [1. Bandy z co najmniej dwoma ponadprzeciętnymi kotami](#1-bandy-z-co-najmniej-dwoma-ponadprzeciętnymi-kotami)
 - [2. Poddrzewa hierarchii z sumą przydziałów > 200](#2-poddrzewa-hierarchii-z-sumą-przydziałów--200)
 - [3. Koty, które jako jedyne w bandzie miały incydent z danym gatunkiem](#3-koty-które-jako-jedyne-w-bandzie-miały-incydent-z-danym-gatunkiem)
-- [4. Incydenty według gatunku, roku i kategorii wrogości (zdjęcie 1)](#4-incydenty-według-gatunku-roku-i-kategorii-wrogości-zdjęcie-1)
-- [5. Agresja a średnia z 10 poprzednich incydentów (zdjęcie 2)](#5-agresja-a-średnia-z-10-poprzednich-incydentów-zdjęcie-2)
-- [6. Przyjęcia do band: poprzednik, dni spokoju i lepsze koty (zdjęcie 3)](#6-przyjęcia-do-band-poprzednik-dni-spokoju-i-lepsze-koty-zdjęcie-3)
+- [4. Incydenty według gatunku, roku i kategorii wrogości](#4-incydenty-według-gatunku-roku-i-kategorii-wrogości)
+- [5. Agresja a średnia z 10 poprzednich incydentów](#5-agresja-a-średnia-z-10-poprzednich-incydentów)
+- [6. Przyjęcia do band: poprzednik, dni spokoju i lepsze koty](#6-przyjęcia-do-band-poprzednik-dni-spokoju-i-lepsze-koty)
 - [Schematy do zapamiętania](#schematy-do-zapamiętania)
 
 ## 1. Bandy z co najmniej dwoma ponadprzeciętnymi kotami
@@ -216,9 +215,9 @@ Pułapki:
 - `COUNT(*) = 1` zamiast `COUNT(DISTINCT pseudo) = 1` odrzuci kota, który ma dwa incydenty z tym samym gatunkiem.
 - W wariancie B `pseudo` nie jest w `GROUP BY`, więc musi być w agregacie – dlatego `MIN(pseudo)`, a nie samo `pseudo`.
 
-## 4. Incydenty według gatunku, roku i kategorii wrogości (zdjęcie 1)
+## 4. Incydenty według gatunku, roku i kategorii wrogości
 
-**Słowa kluczowe:** zadanie ze zdjęcia 1, wszystkie gatunki, lata 2009 2010 2011, CROSS JOIN, LEFT JOIN, pivot, kategorie wrogości, COUNT CASE, AVG CASE, brakujące wartości, COALESCE
+**Słowa kluczowe:** wszystkie gatunki, lata 2009 2010 2011, CROSS JOIN, LEFT JOIN, pivot, kategorie wrogości, COUNT CASE, AVG CASE, brakujące wartości, COALESCE
 
 > Dla wszystkich gatunków wrogów przygotuj liczbę incydentów i średni poziom wrogości w latach 2009, 2010, 2011.
 > Kategorie: Niski [1–4], Sredni [5–8], Wysoki [9–10]. Kategorie mają być w kolumnach, braki zastąp przez 0.
@@ -283,15 +282,15 @@ Dlaczego tak:
 - `AVG(CASE ... THEN poziom END)` pomija pozostałe kategorie. **Nie dodawaj `ELSE 0`**: zera z innych
   kategorii zaniżyłyby średnią. Dopiero gotową średnią opakuj w `COALESCE(..., 0)`.
 - Filtr dat jest w CTE incydentów. Filtr na `i.rok` w końcowym `WHERE` usunąłby puste pary po `LEFT JOIN`.
-- „Zgodnie z procedurą” na zdjęciu określa przedziały kategorii; do tego podziału wystarcza `CASE`.
+- „Zgodnie z procedurą” w treści określa przedziały kategorii; do tego podziału wystarcza `CASE`.
 
 Kontrola na danych z `lista01`: **15 wierszy** (5 gatunków × 3 lata), razem **10 incydentów**.
 Dla `PIES`, 2009: `Niski_liczba = 2`, `Niski_srednia = 1.5`, `Wysoki_liczba = 1`, `Wysoki_srednia = 10`.
 Dla `SOSNA`, 2009 wszystkie sześć miar ma wartość 0.
 
-## 5. Agresja a średnia z 10 poprzednich incydentów (zdjęcie 2)
+## 5. Agresja a średnia z 10 poprzednich incydentów
 
-**Słowa kluczowe:** zadanie ze zdjęcia 2, bazowe CTE, rozszerzone CTE, średnia krocząca, AVG OVER, ROWS BETWEEN 10 PRECEDING AND 1 PRECEDING, flaga, pivot band, procent miesięczny
+**Słowa kluczowe:** bazowe CTE, rozszerzone CTE, średnia krocząca, AVG OVER, ROWS BETWEEN 10 PRECEDING AND 1 PRECEDING, flaga, pivot band, procent miesięczny
 
 > Dla incydentów wyznacz flagę: 1, gdy poziom agresji jest wyższy od średniej z 10 ostatnich incydentów,
 > 0, gdy jest niższy. Następnie dla band policz roczną liczbę incydentów oraz liczbę tych, dla których
@@ -308,7 +307,7 @@ W `lista01` nie ma osobnego poziomu agresji incydentu. Przyjmujemy, że jest to
 **`wrogowie.stopien_wrogosci`**, dołączony przez `wrogowie_kocurow.imie_wroga`.
 Jeżeli w bazie z egzaminu incydent ma własną kolumnę agresji, należy użyć jej zamiast tej wartości.
 
-- **Poprzednie 10 = bez bieżącego incydentu**, zgodnie z dalszą częścią zdjęcia.
+- **Poprzednie 10 = bez bieżącego incydentu**, zgodnie z dalszą częścią treści.
 - Okno obejmuje incydenty **całego stada**; tekst nie określa podziału okna. Jeśli chodzi o poprzednie incydenty
   **tej samej bandy**, dodaj `PARTITION BY k.nr_bandy` wewnątrz `OVER`, przed `ORDER BY`.
 - Kolejność to `data_incydentu, pseudo, imie_wroga`: data i klucz incydentu rozstrzygają remisy jednoznacznie.
@@ -317,7 +316,7 @@ Jeżeli w bazie z egzaminu incydent ma własną kolumnę agresji, należy użyć
 - Flaga `ponad_srednia`: 1 dla `>`, 0 dla `<=`, `NULL` przy braku średniej lub poziomu.
   Równość zaliczamy do „nie wyższy”; tekst nie przypisuje jej wartości.
 - W części bazowej liczymy **`poziom < średnia`**, a w rozszerzeniu i procencie **`poziom > średnia`**.
-  To zmiana kierunku porównania w treści zdjęcia, dlatego potrzebujemy dwóch flag.
+  To zmiana kierunku porównania w treści zadania, dlatego potrzebujemy dwóch flag.
 
 Schemat: **incydenty + AVG OVER** → **CTE z flagami** → **agregacja roczna / pivot / procent miesięczny**.
 
@@ -365,7 +364,7 @@ Aby obejrzeć wynik bazowego CTE przed agregacją, jako końcówkę można uży�
 
 ### A. Roczne liczby dla band – część bazowa
 
-Zdjęcie nie wymienia roku w strukturze wyniku, ale do rozróżnienia rocznych zestawień trzeba go wyświetlić.
+Treść nie wymienia roku w strukturze wyniku, ale do rozróżnienia rocznych zestawień trzeba go wyświetlić.
 
 ```sql
 SELECT b.nazwa AS nazwa_bandy, f.rok,
@@ -434,9 +433,9 @@ Kontrola na `lista01` (okno globalne, dostępni poprzednicy): 18 incydentów, 8 
 0 równych średniej i 1 bez poprzednika. Dla CZARNYCH RYCERZY w 2009: 3 incydenty, 1 poniżej średniej.
 W rozszerzeniu dla 2011: odpowiednio `0, 0, 1`.
 
-## 6. Przyjęcia do band: poprzednik, dni spokoju i lepsze koty (zdjęcie 3)
+## 6. Przyjęcia do band: poprzednik, dni spokoju i lepsze koty
 
-**Słowa kluczowe:** zadanie ze zdjęcia 3, w_stadku_od, poprzednik, LAG, dni spokoju, założyciel, Banda Pusta, LEFT JOIN, RANK, liczba lepszych kotów, remisy, myszy_extra
+**Słowa kluczowe:** w_stadku_od, poprzednik, LAG, dni spokoju, założyciel, Banda Pusta, LEFT JOIN, RANK, liczba lepszych kotów, remisy, myszy_extra
 
 > Dla każdej bandy wyświetl koty z datą wstąpienia, imieniem poprzednika przyjętego do tej samej bandy
 > oraz liczbą dni od jego przyjęcia. Pierwszy kot ma poprzednika „Założyciel”. Uwzględnij bandy bez kotów
