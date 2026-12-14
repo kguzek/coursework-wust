@@ -5,7 +5,8 @@ Wszystko w jednym miejscu, od podstaw do drzew. Przykłady i wyniki pochodzą z 
 
 Pozostałe notatki:
 
-- [przyklady-zadan.md](przyklady-zadan.md) – rozwiązane przykładowe zadania,
+- [przyklady-zadan.md](przyklady-zadan.md) – rozwiązane przykładowe zadania, w tym zadania ze zdjęć:
+  zestawienia incydentów, średnia z 10 poprzednich incydentów i analiza przyjęć do band,
 - [wzorce-zadan.md](wzorce-zadan.md) – katalog typów zadań z gotowymi zapytaniami,
 - [oracle.md](oracle.md), [postgres.md](postgres.md), [mssql.md](mssql.md) – dokumentacja składni.
 
