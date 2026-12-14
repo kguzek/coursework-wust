@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run SQL against the lista01 Oracle container (pbd-oracle) as the app user.
+#   ./ora plik.sql          – run a file
+#   ./ora                   – interactive sqlplus
+#   echo "SELECT ..." | ./ora -   – run SQL from stdin
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+container=pbd-oracle
+conn='${APP_USER}/"${APP_USER_PASSWORD}"@//localhost:1521/FREEPDB1'
+
+if ! docker ps --format '{{.Names}}' | grep -qx "$container"; then
+    echo "Kontener $container nie działa – uruchom: (cd ../lista01 && docker compose up -d oracle)" >&2
+    exit 1
+fi
+
+if [[ $# -eq 0 ]]; then
+    exec docker exec -it "$container" bash -c "sqlplus $conn"
+fi
+
+src="$1"
+{
+    cat "$here/_settings.sql"
+    if [[ "$src" == "-" ]]; then cat; else cat "$src"; fi
+    printf '\nEXIT\n'
+} | docker exec -i "$container" bash -c "sqlplus -s $conn"
