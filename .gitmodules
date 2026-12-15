@@ -10,3 +10,6 @@
 [submodule "semestr-5/ios/zmykamy"]
 	path = semestr-5/ios/zmykamy.pl
 	url = git@github.com:wroclaw-tech/zmykamy.git
+[submodule "semestr-5/po/flame"]
+	path = semestr-5/po/flame
+	url = git@github.com:wroclaw-tech/flame.git
