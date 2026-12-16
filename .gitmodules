@@ -13,3 +13,6 @@
 [submodule "semestr-5/po/flame"]
 	path = semestr-5/po/flame
 	url = git@github.com:wroclaw-tech/flame.git
+[submodule "semestr-5/pbd/poli-buda"]
+	path = semestr-5/pbd/poli-buda
+	url = git@github.com:wroclaw-tech/poli-buda.git
