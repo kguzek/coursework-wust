@@ -1,0 +1,90 @@
+Instructions
+Cel: Rozwinięcie umiejętności analizowania trendów technologicznych oraz świadomego planowania własnej kariery zawodowej i edukacji w dynamicznie zmieniającej się branży IT.
+
+
+Opis zadania
+
+Wykorzystując aktualne mapy trendów technologicznych oraz raporty Technology Radar, opracuj indywidualną strategię rozwoju zawodowego obejmującą perspektywę 1 roku, 3 lat i 10 lat.
+
+Uwzględnij wpływ nowych technologii, w tym sztucznej inteligencji, na wymagania kompetencyjne i przyszłość wybranej specjalizacji.
+
+
+Wymagania
+
+1. Analiza trendów technologicznych
+
+    Zapoznaj się z aktualnymi raportami, np. Thoughtworks Technology Radar oraz innymi mapami trendów, np. https://mapa.infuture.institute/ 
+
+    Wybierz minimum 5 trendów, które Twoim zdaniem mogą istotnie wpłynąć na rozwój branży IT i wybranej specjalizacji.
+
+    Oceń ich znaczenie dla przyszłego rynku pracy, wskazując szanse, zagrożenia i wymagane kompetencje.
+
+    Uzasadnij swoje wnioski na podstawie wskazanych źródeł.
+
+2. Określenie kierunku kariery
+
+Wybierz docelową rolę zawodową, np. iOS Developer, Mobile Architect, AI Engineer, Software Architect, Security Engineer, Technical Lead lub inną zgodną z zainteresowaniami.
+
+Przedstaw aktualnie posiadane umiejętności, kompetencje wymagane w wybranej roli oraz najważniejsze luki kompetencyjne, które zamierzasz uzupełnić.
+
+
+3. Opracowanie ścieżki rozwoju zawodowego i edukacyjnego
+
+Przygotuj plan obejmujący trzy horyzonty czasowe:
+Perspektywa	Zakres planowania
+Najbliższy rok (0–12 miesięcy)	Konkretne działania edukacyjne, technologie do opanowania, kursy, projekty praktyczne, budowa portfolio
+Do 3 lat	Rozwój specjalizacji, zdobywanie doświadczenia zawodowego, certyfikacje, udział w większych projektach
+Do 10 lat	Docelowa rola zawodowa, kompetencje eksperckie lub menedżerskie, dalsza edukacja i rozwój kariery
+
+Dla każdego okresu wskaż minimum 3 konkretne działania oraz sposób weryfikacji ich realizacji.
+
+
+4. Refleksja i ocena ryzyka
+
+Odpowiedz na następujące pytania:
+
+    Dlaczego wybrana ścieżka kariery ma przyszłość?
+
+    W jaki sposób rozwój AI może zmienić tę rolę zawodową?
+
+    Jakie obecne umiejętności mogą utracić znaczenie, a jakie staną się bardziej wartościowe?
+
+    Co zrobisz, jeśli wybrana specjalizacja znacząco się zmieni w ciągu najbliższych 5–10 lat?
+
+Wymagane materiały do oddania
+
+    career-roadmap.pdf — dokument (4–7 stron) zawierający analizę trendów, opis docelowej roli zawodowej, ocenę kompetencji i indywidualny plan rozwoju.
+
+    Graficzna mapa drogowa (roadmap) przedstawiająca najważniejsze cele i kamienie milowe w perspektywie 1, 3 i 10 lat. Może być częścią dokumentu PDF.
+
+    Wykaz wykorzystanych źródeł wraz z odnośnikami.
+
+Kryterium
+	
+
+Maks. punktów
+
+Analiza trendów technologicznych i wykorzystanie źródeł
+	
+
+1,5
+
+Spójność i uzasadnienie wybranej ścieżki kariery
+	
+
+1,0
+
+Konkretność, realność i mierzalność planu edukacyjnego (1, 3 i 10 lat)
+	
+
+1,5
+
+Jakość refleksji, analiza ryzyka i prezentacja roadmapy
+	
+
+1,0
+
+Razem
+	
+
+5,0
