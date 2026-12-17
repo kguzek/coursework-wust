@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="335" viewBox="0 0 1000 335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1000" height="335" fill="#fff"/>
+<path d="M45 58 v-7 H335 v7" fill="none" stroke="#999" stroke-width="1.2"/>
+<text x="190.0" y="38" text-anchor="middle" font-size="17" fill="#222"><tspan font-weight="600">Najbliższy rok</tspan><tspan fill="#666"> · 2027</tspan></text>
+<line x1="40" y1="205" x2="340" y2="205" stroke="#9CC3E6" stroke-width="7"/>
+<line x1="78" y1="205" x2="78" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="78" cy="205" r="6.5" fill="#fff" stroke="#9CC3E6" stroke-width="3"/>
+<text x="78" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="78" font-weight="600" fill="#4F86B8">III 2027</tspan><tspan x="78" dy="19">temat pracy</tspan><tspan x="78" dy="19">inżynierskiej</tspan></text>
+<line x1="153" y1="205" x2="153" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="153" cy="205" r="6.5" fill="#fff" stroke="#9CC3E6" stroke-width="3"/>
+<text x="153" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="153" font-weight="600" fill="#4F86B8">VI 2027</tspan><tspan x="153" dy="19">certyfikat CKA</tspan></text>
+<line x1="228" y1="205" x2="228" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="228" cy="205" r="6.5" fill="#fff" stroke="#9CC3E6" stroke-width="3"/>
+<text x="228" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="228" font-weight="600" fill="#4F86B8">IX 2027</tspan><tspan x="228" dy="19">homelab na</tspan><tspan x="228" dy="19">Kubernetesie</tspan></text>
+<line x1="303" y1="205" x2="303" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="303" cy="205" r="6.5" fill="#fff" stroke="#9CC3E6" stroke-width="3"/>
+<text x="303" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="303" font-weight="600" fill="#4F86B8">XII 2027</tspan><tspan x="303" dy="19">operator</tspan><tspan x="303" dy="19">w Go</tspan></text>
+<path d="M345 58 v-7 H635 v7" fill="none" stroke="#999" stroke-width="1.2"/>
+<text x="490.0" y="38" text-anchor="middle" font-size="17" fill="#222"><tspan font-weight="600">Do 3 lat</tspan><tspan fill="#666"> · 2028–2029</tspan></text>
+<line x1="340" y1="205" x2="640" y2="205" stroke="#4A87BF" stroke-width="7"/>
+<line x1="378" y1="205" x2="378" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="378" cy="205" r="6.5" fill="#fff" stroke="#4A87BF" stroke-width="3"/>
+<text x="378" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="378" font-weight="600" fill="#336FA6">II 2028</tspan><tspan x="378" dy="19">obrona pracy</tspan><tspan x="378" dy="19">inżynierskiej</tspan></text>
+<line x1="453" y1="205" x2="453" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="453" cy="205" r="6.5" fill="#fff" stroke="#4A87BF" stroke-width="3"/>
+<text x="453" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="453" font-weight="600" fill="#336FA6">2028</tspan><tspan x="453" dy="19">pierwszy etat</tspan><tspan x="453" dy="19">(Platform / SRE)</tspan></text>
+<line x1="528" y1="205" x2="528" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="528" cy="205" r="6.5" fill="#fff" stroke="#4A87BF" stroke-width="3"/>
+<text x="528" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="528" font-weight="600" fill="#336FA6">X 2028</tspan><tspan x="528" dy="19">studia</tspan><tspan x="528" dy="19">II stopnia</tspan></text>
+<line x1="603" y1="205" x2="603" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="603" cy="205" r="6.5" fill="#fff" stroke="#4A87BF" stroke-width="3"/>
+<text x="603" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="603" font-weight="600" fill="#336FA6">2029</tspan><tspan x="603" dy="19">CKS, RHCSA,</tspan><tspan x="603" dy="19">open source</tspan></text>
+<path d="M645 58 v-7 H935 v7" fill="none" stroke="#999" stroke-width="1.2"/>
+<text x="790.0" y="38" text-anchor="middle" font-size="17" fill="#222"><tspan font-weight="600">Do 10 lat</tspan><tspan fill="#666"> · 2030–2036</tspan></text>
+<line x1="640" y1="205" x2="940" y2="205" stroke="#1F5A8F" stroke-width="7"/>
+<line x1="678" y1="205" x2="678" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="678" cy="205" r="6.5" fill="#fff" stroke="#1F5A8F" stroke-width="3"/>
+<text x="678" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="678" font-weight="600" fill="#1F5A8F">2030</tspan><tspan x="678" dy="19">dyplom</tspan><tspan x="678" dy="19">magisterski</tspan></text>
+<line x1="753" y1="205" x2="753" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="753" cy="205" r="6.5" fill="#fff" stroke="#1F5A8F" stroke-width="3"/>
+<text x="753" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="753" font-weight="600" fill="#1F5A8F">2031</tspan><tspan x="753" dy="19">Senior</tspan></text>
+<line x1="828" y1="205" x2="828" y2="169" stroke="#bbb" stroke-width="1"/>
+<circle cx="828" cy="205" r="6.5" fill="#fff" stroke="#1F5A8F" stroke-width="3"/>
+<text x="828" y="123" text-anchor="middle" font-size="15" fill="#222"><tspan x="828" font-weight="600" fill="#1F5A8F">2033</tspan><tspan x="828" dy="19">Staff</tspan><tspan x="828" dy="19">Engineer</tspan></text>
+<line x1="903" y1="205" x2="903" y2="241" stroke="#bbb" stroke-width="1"/>
+<circle cx="903" cy="205" r="8" fill="#1F5A8F" stroke="#1F5A8F" stroke-width="3"/>
+<text x="903" y="261" text-anchor="middle" font-size="15" fill="#222"><tspan x="903" font-weight="600" fill="#1F5A8F">2036</tspan><tspan x="903" dy="19">Principal Platform</tspan><tspan x="903" dy="19">Engineer albo</tspan><tspan x="903" dy="19">Head of Platform</tspan></text>
+</svg>
