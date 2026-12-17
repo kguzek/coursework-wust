@@ -4,7 +4,7 @@
 # ///
 """Składa grafiki do App Store (1320×2868, iPhone 6,9″) z surowych zrzutów symulatora.
 
-Uruchomienie: uv run narzedzia/screenshoty.py   (z katalogu wyklad/aso)
+Uruchomienie: uv run narzedzia/screenshoty.py   (z katalogu wyklad/zad2)
 """
 
 import html

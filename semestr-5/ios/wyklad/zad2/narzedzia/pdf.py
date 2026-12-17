@@ -4,7 +4,7 @@
 # ///
 """Składa appstore.pdf i aso-analysis.pdf z plików w zrodla/ (Markdown -> HTML -> PDF przez Chrome headless).
 
-Uruchomienie: uv run narzedzia/pdf.py   (z katalogu wyklad/aso)
+Uruchomienie: uv run narzedzia/pdf.py   (z katalogu wyklad/zad2)
 """
 
 import html

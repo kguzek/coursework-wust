@@ -6,4 +6,4 @@ This directory contains coursework for the iOS course:
 
 - [`zmykamy.pl`](zmykamy.pl) — repository of [zmykamy.pl](https://zmykamy.pl), an iOS app for planning group trips, written as a group project for the laboratory (submodule).
 - [`wyklad`](wyklad) — individual assignments from the lecture:
-  - [`aso`](wyklad/aso) — App Store publication materials for zmykamy.pl: market and competitor analysis, App Store metadata, app icon, screenshots and App Store Optimization strategy (`appstore.pdf`, `aso-analysis.pdf`).
+  - [`zad2`](wyklad/zad2) — App Store publication materials for zmykamy.pl: market and competitor analysis, App Store metadata, app icon, screenshots and App Store Optimization strategy (`appstore.pdf`, `aso-analysis.pdf`).

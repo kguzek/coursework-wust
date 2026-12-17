@@ -4,7 +4,7 @@
 # ///
 """Rysuje ikonę aplikacji (SVG -> PNG przez Chrome headless) w wariantach: jasnym, ciemnym i tinted.
 
-Uruchomienie: uv run narzedzia/ikona.py   (z katalogu wyklad/aso)
+Uruchomienie: uv run narzedzia/ikona.py   (z katalogu wyklad/zad2)
 """
 
 import math

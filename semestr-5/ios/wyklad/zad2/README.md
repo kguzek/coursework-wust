@@ -20,7 +20,7 @@ Materiały do publikacji aplikacji [zmykamy.pl](../../zmykamy.pl) w App Store, p
 
 ## Jak odtworzyć
 
-Z katalogu `wyklad/aso`:
+Z katalogu `wyklad/zad2`:
 
 ```sh
 python3 narzedzia/limity.py          # sprawdza limity pól (bajty dla słów kluczowych)

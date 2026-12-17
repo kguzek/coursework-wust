@@ -1,6 +1,6 @@
 """Sprawdza limity App Store dla pól w metadane.md (znaki, a dla słów kluczowych bajty UTF-8).
 
-Uruchomienie: python3 narzedzia/limity.py   (z katalogu wyklad/aso)
+Uruchomienie: python3 narzedzia/limity.py   (z katalogu wyklad/zad2)
 """
 
 import re
