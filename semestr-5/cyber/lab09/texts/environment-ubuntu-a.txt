@@ -1,0 +1,11 @@
+2026-12-19T13:40:15+01:00
+mvu
+aarch64
+lo               UNKNOWN        127.0.0.1/8 
+enp0s1           UP             192.168.64.5/24 
+tun0             UNKNOWN        10.88.88.2/24 
+OpenVPN 2.7.0 aarch64-unknown-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]
+library versions: OpenSSL 3.5.5 27 Jan 2026, LZO 2.10
+DCO version: N/A
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+16:21:c3:ca:b5:fa

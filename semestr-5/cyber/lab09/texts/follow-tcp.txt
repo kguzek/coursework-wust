@@ -1,0 +1,12 @@
+
+===================================================================
+Follow: tcp,ascii
+Filter: tcp.stream eq 0
+Node 0: 10.88.88.3:52408
+Node 1: 10.88.88.2:7777
+92
+Laboratorium 9 - ochrona komunikacji
+Ubuntu B -> Ubuntu A przez VPN.
+Konrad Guzek, grupa 8.
+
+===================================================================

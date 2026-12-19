@@ -1,0 +1,5 @@
+setting	cipher	auth_config	file	bytes	seconds	MiB_per_s	Mbit_per_s	exit_code	sha256_match
+1	AES-256-GCM	SHA512	ubuntu.iso	922746880	16.093	54.68	458.72	0	True
+2	AES-128-CBC	SHA1	ubuntu.iso	922746880	19.830	44.38	372.27	0	True
+3	DES-EDE-CBC	MD5	ubuntu.iso	922746880	108.316	8.12	68.15	0	True
+4	DES-CBC	MD5	ubuntu.iso	922746880	57.795	15.23	127.73	0	True

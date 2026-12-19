@@ -1,0 +1,158 @@
+2026-12-19 13:54:07 Note: --cipher is not set. OpenVPN versions before 2.5 defaulted to BF-CBC as fallback when cipher negotiation failed in this case. If you need this fallback please add '--data-ciphers-fallback BF-CBC' to your configuration and/or add BF-CBC to --data-ciphers. E.g. --data-ciphers DES-CBC:BF-CBC
+2026-12-19 13:54:07 OpenVPN 2.7.0 aarch64-unknown-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]
+2026-12-19 13:54:07 library versions: OpenSSL 3.5.5 27 Jan 2026, LZO 2.10
+2026-12-19 13:54:07 DCO version: N/A
+2026-12-19 13:54:07 TCP/UDP: Preserving recently used remote address: [AF_INET]192.168.64.4:1194
+2026-12-19 13:54:07 Socket Buffers: R=[212992->212992] S=[212992->212992]
+2026-12-19 13:54:07 UDPv4 link local: (not bound)
+2026-12-19 13:54:07 UDPv4 link remote: [AF_INET]192.168.64.4:1194
+2026-12-19 13:54:07 TLS: Initial packet from [AF_INET]192.168.64.4:1194, sid=6d2f16c7 eda8a76f
+2026-12-19 13:54:07 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:07 VERIFY KU OK
+2026-12-19 13:54:07 Validating certificate extended key usage
+2026-12-19 13:54:07 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:07 VERIFY EKU OK
+2026-12-19 13:54:07 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:07 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:07 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:07 [kali-vpn-server] Peer Connection Initiated with [AF_INET]192.168.64.4:1194
+2026-12-19 13:54:07 TLS: move_session: dest=TM_ACTIVE src=TM_INITIAL reinit_src=1
+2026-12-19 13:54:07 TLS: tls_multi_process: initial untrusted session promoted to trusted
+2026-12-19 13:54:07 PUSH: Received control message: 'PUSH_REPLY,route-gateway 10.88.88.1,topology subnet,ping 10,ping-restart 120,ifconfig 10.88.88.3 255.255.255.0,peer-id 1,cipher DES-CBC,protocol-flags cc-exit tls-ekm dyn-tls-crypt,tun-mtu 1500'
+2026-12-19 13:54:07 OPTIONS IMPORT: --ifconfig/up options modified
+2026-12-19 13:54:07 OPTIONS IMPORT: route-related options modified
+2026-12-19 13:54:07 OPTIONS IMPORT: tun-mtu set to 1500
+2026-12-19 13:54:07 TUN/TAP device tun0 opened
+2026-12-19 13:54:07 tun/tap device [tun0] opened
+2026-12-19 13:54:07 net_iface_mtu_set: mtu 1500 for tun0
+2026-12-19 13:54:07 net_iface_up: set tun0 up
+2026-12-19 13:54:07 net_addr_v4_add: 10.88.88.3/24 dev tun0
+2026-12-19 13:54:07 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:07 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:07 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:07 WARNING: cipher with small block size in use, reducing reneg-bytes to 64MB to mitigate SWEET32 attacks.
+2026-12-19 13:54:07 Initialization Sequence Completed
+2026-12-19 13:54:07 Data Channel: cipher 'DES-CBC', auth 'MD5', peer-id: 1
+2026-12-19 13:54:07 Timers: ping 10, ping-restart 120
+2026-12-19 13:54:07 Protocol options: protocol-flags cc-exit tls-ekm dyn-tls-crypt
+2026-12-19 13:54:37 TLS: soft reset sec=30/3600 bytes=313980388/67108864 pkts=295356/0 aead_limit_send=295356/0 aead_limit_recv=295356/0
+2026-12-19 13:54:37 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:37 VERIFY KU OK
+2026-12-19 13:54:37 Validating certificate extended key usage
+2026-12-19 13:54:37 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:37 VERIFY EKU OK
+2026-12-19 13:54:37 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:37 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:37 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:37 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:37 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:41 TLS: soft reset sec=4/3600 bytes=67109172/67108864 pkts=63322/0 aead_limit_send=63322/0 aead_limit_recv=63322/0
+2026-12-19 13:54:41 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:41 VERIFY KU OK
+2026-12-19 13:54:41 Validating certificate extended key usage
+2026-12-19 13:54:41 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:41 VERIFY EKU OK
+2026-12-19 13:54:41 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:41 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:41 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:41 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:41 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:44 TLS: soft reset sec=3/3600 bytes=67109432/67108864 pkts=64243/0 aead_limit_send=64243/0 aead_limit_recv=64243/0
+2026-12-19 13:54:45 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:45 VERIFY KU OK
+2026-12-19 13:54:45 Validating certificate extended key usage
+2026-12-19 13:54:45 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:45 VERIFY EKU OK
+2026-12-19 13:54:45 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:45 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:45 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:45 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:45 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:48 TLS: soft reset sec=3/3600 bytes=67110272/67108864 pkts=64314/0 aead_limit_send=64314/0 aead_limit_recv=64314/0
+2026-12-19 13:54:48 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:48 VERIFY KU OK
+2026-12-19 13:54:48 Validating certificate extended key usage
+2026-12-19 13:54:48 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:48 VERIFY EKU OK
+2026-12-19 13:54:48 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:48 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:48 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:48 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:48 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:52 TLS: soft reset sec=4/3600 bytes=67109568/67108864 pkts=63554/0 aead_limit_send=63554/0 aead_limit_recv=63554/0
+2026-12-19 13:54:52 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:52 VERIFY KU OK
+2026-12-19 13:54:52 Validating certificate extended key usage
+2026-12-19 13:54:52 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:52 VERIFY EKU OK
+2026-12-19 13:54:52 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:52 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:52 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:52 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:52 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:56 TLS: soft reset sec=4/3600 bytes=67109532/67108864 pkts=63758/0 aead_limit_send=63758/0 aead_limit_recv=63758/0
+2026-12-19 13:54:56 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:54:56 VERIFY KU OK
+2026-12-19 13:54:56 Validating certificate extended key usage
+2026-12-19 13:54:56 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:54:56 VERIFY EKU OK
+2026-12-19 13:54:56 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:54:56 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:54:56 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:54:56 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:54:56 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:00 TLS: soft reset sec=4/3600 bytes=67108892/67108864 pkts=64158/0 aead_limit_send=64158/0 aead_limit_recv=64158/0
+2026-12-19 13:55:00 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:55:00 VERIFY KU OK
+2026-12-19 13:55:00 Validating certificate extended key usage
+2026-12-19 13:55:00 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:55:00 VERIFY EKU OK
+2026-12-19 13:55:00 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:55:00 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:55:00 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:55:00 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:00 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:04 TLS: soft reset sec=4/3600 bytes=67109316/67108864 pkts=63753/0 aead_limit_send=63753/0 aead_limit_recv=63753/0
+2026-12-19 13:55:04 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:55:04 VERIFY KU OK
+2026-12-19 13:55:04 Validating certificate extended key usage
+2026-12-19 13:55:04 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:55:04 VERIFY EKU OK
+2026-12-19 13:55:04 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:55:04 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:55:04 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:55:04 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:04 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:08 TLS: soft reset sec=4/3600 bytes=67110112/67108864 pkts=63112/0 aead_limit_send=63112/0 aead_limit_recv=63112/0
+2026-12-19 13:55:08 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:55:08 VERIFY KU OK
+2026-12-19 13:55:08 Validating certificate extended key usage
+2026-12-19 13:55:08 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:55:08 VERIFY EKU OK
+2026-12-19 13:55:08 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:55:08 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:55:08 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:55:08 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:08 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:12 TLS: soft reset sec=4/3600 bytes=67108940/67108864 pkts=63295/0 aead_limit_send=63295/0 aead_limit_recv=63295/0
+2026-12-19 13:55:12 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:55:12 VERIFY KU OK
+2026-12-19 13:55:12 Validating certificate extended key usage
+2026-12-19 13:55:12 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:55:12 VERIFY EKU OK
+2026-12-19 13:55:12 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:55:12 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:55:12 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:55:12 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:12 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:15 TLS: soft reset sec=3/3600 bytes=67109252/67108864 pkts=63450/0 aead_limit_send=63450/0 aead_limit_recv=63450/0
+2026-12-19 13:55:15 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:55:15 VERIFY KU OK
+2026-12-19 13:55:15 Validating certificate extended key usage
+2026-12-19 13:55:15 ++ Certificate has EKU (str) TLS Web Server Authentication, expects TLS Web Server Authentication
+2026-12-19 13:55:15 VERIFY EKU OK
+2026-12-19 13:55:15 VERIFY X509NAME OK: CN=kali-vpn-server
+2026-12-19 13:55:15 VERIFY OK: depth=0, CN=kali-vpn-server
+2026-12-19 13:55:15 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:55:15 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+2026-12-19 13:55:15 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.

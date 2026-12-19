@@ -1,0 +1,11 @@
+{
+  "setting": 1,
+  "cipher": "AES-256-GCM",
+  "auth_config": "SHA512",
+  "file": "ubuntu.iso",
+  "bytes": 922746880,
+  "seconds": 16.092664560000003,
+  "MiB_per_s": 54.68329975555023,
+  "Mbit_per_s": 458.7167657958067,
+  "exit_code": 0
+}

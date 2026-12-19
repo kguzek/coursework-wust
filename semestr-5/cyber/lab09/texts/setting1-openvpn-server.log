@@ -1,0 +1,72 @@
+2026-12-19 13:59:00 Note: --cipher is not set. OpenVPN versions before 2.5 defaulted to BF-CBC as fallback when cipher negotiation failed in this case. If you need this fallback please add '--data-ciphers-fallback BF-CBC' to your configuration and/or add BF-CBC to --data-ciphers. E.g. --data-ciphers AES-256-GCM:BF-CBC
+2026-12-19 13:59:00 OpenVPN 2.7.8 aarch64-unknown-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]
+2026-12-19 13:59:00 library versions: OpenSSL 3.6.5 29 Sep 2026, LZO 2.10
+2026-12-19 13:59:00 DCO version: N/A
+2026-12-19 13:59:00 net_route_v4_best_gw query: dst 0.0.0.0
+2026-12-19 13:59:00 net_route_v4_best_gw result: via 192.168.64.1 dev eth0
+2026-12-19 13:59:00 TUN/TAP device tun0 opened
+2026-12-19 13:59:00 tun/tap device [tun0] opened
+2026-12-19 13:59:00 net_iface_mtu_set: mtu 1500 for tun0
+2026-12-19 13:59:00 net_iface_up: set tun0 up
+2026-12-19 13:59:00 net_addr_v4_add: 10.88.88.1/24 dev tun0
+2026-12-19 13:59:00 Could not determine IPv4/IPv6 protocol. Using AF_INET
+2026-12-19 13:59:00 Socket Buffers: R=[212992->212992] S=[212992->212992]
+2026-12-19 13:59:00 UDPv4 link local (bound): [AF_INET][undef]:1194
+2026-12-19 13:59:00 UDPv4 link remote: [AF_UNSPEC]
+2026-12-19 13:59:00 UID set to nobody
+2026-12-19 13:59:00 GID set to nogroup
+2026-12-19 13:59:00 Capabilities retained: CAP_NET_ADMIN
+2026-12-19 13:59:00 MULTI: multi_init called, r=4096 v=4096
+2026-12-19 13:59:00 IFCONFIG POOL IPv4: base=10.88.88.2 size=253
+2026-12-19 13:59:00 MULTI IO: MULTI_IO INIT maxclients=1024 maxevents=1029
+2026-12-19 13:59:00 Initialization Sequence Completed
+2026-12-19 13:59:03 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:03 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 VERIFY OK: depth=0, CN=clientA
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_VER=2.7.0
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_PLAT=linux
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_TCPNL=1
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_MTU=1600
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_CIPHERS=AES-256-GCM
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_PROTO=8094
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_LZO_STUB=1
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_COMP_STUB=1
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 peer info: IV_COMP_STUBv2=1
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 TLS: move_session: dest=TM_ACTIVE src=TM_INITIAL reinit_src=1
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 TLS: tls_multi_process: initial untrusted session promoted to trusted
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:59:03 udp4:192.168.64.5:58547 [clientA] Peer Connection Initiated with [AF_INET]192.168.64.5:58547
+2026-12-19 13:59:03 clientA/udp4:192.168.64.5:58547 MULTI_sva: pool returned IPv4=10.88.88.2, IPv6=(Not enabled)
+2026-12-19 13:59:03 clientA/udp4:192.168.64.5:58547 MULTI: Learn: 10.88.88.2 -> clientA/udp4:192.168.64.5:58547
+2026-12-19 13:59:03 clientA/udp4:192.168.64.5:58547 MULTI: primary virtual IP for clientA/udp4:192.168.64.5:58547: 10.88.88.2
+2026-12-19 13:59:03 clientA/udp4:192.168.64.5:58547 SENT CONTROL [clientA]: 'PUSH_REPLY,route-gateway 10.88.88.1,topology subnet,ping 10,ping-restart 120,ifconfig 10.88.88.2 255.255.255.0,peer-id 0,cipher AES-256-GCM,protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch,tun-mtu 1500' (status=1)
+2026-12-19 13:59:05 clientA/udp4:192.168.64.5:58547 Data Channel: cipher 'AES-256-GCM', peer-id: 0
+2026-12-19 13:59:05 clientA/udp4:192.168.64.5:58547 Timers: ping 10, ping-restart 240
+2026-12-19 13:59:05 clientA/udp4:192.168.64.5:58547 Protocol options: explicit-exit-notify 1, protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch
+2026-12-19 13:59:06 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:06 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 Control Channel: using tls-crypt-v2 key
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 VERIFY OK: depth=0, CN=clientB
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_VER=2.7.0
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_PLAT=linux
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_TCPNL=1
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_MTU=1600
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_CIPHERS=AES-256-GCM
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_PROTO=8094
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_LZO_STUB=1
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_COMP_STUB=1
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 peer info: IV_COMP_STUBv2=1
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 TLS: move_session: dest=TM_ACTIVE src=TM_INITIAL reinit_src=1
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 TLS: tls_multi_process: initial untrusted session promoted to trusted
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+2026-12-19 13:59:06 udp4:192.168.64.6:52270 [clientB] Peer Connection Initiated with [AF_INET]192.168.64.6:52270
+2026-12-19 13:59:06 clientB/udp4:192.168.64.6:52270 MULTI_sva: pool returned IPv4=10.88.88.3, IPv6=(Not enabled)
+2026-12-19 13:59:06 clientB/udp4:192.168.64.6:52270 MULTI: Learn: 10.88.88.3 -> clientB/udp4:192.168.64.6:52270
+2026-12-19 13:59:06 clientB/udp4:192.168.64.6:52270 MULTI: primary virtual IP for clientB/udp4:192.168.64.6:52270: 10.88.88.3
+2026-12-19 13:59:06 clientB/udp4:192.168.64.6:52270 SENT CONTROL [clientB]: 'PUSH_REPLY,route-gateway 10.88.88.1,topology subnet,ping 10,ping-restart 120,ifconfig 10.88.88.3 255.255.255.0,peer-id 1,cipher AES-256-GCM,protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch,tun-mtu 1500' (status=1)
+2026-12-19 13:59:07 clientB/udp4:192.168.64.6:52270 Data Channel: cipher 'AES-256-GCM', peer-id: 0
+2026-12-19 13:59:07 clientB/udp4:192.168.64.6:52270 Timers: ping 10, ping-restart 240
+2026-12-19 13:59:07 clientB/udp4:192.168.64.6:52270 Protocol options: explicit-exit-notify 1, protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch

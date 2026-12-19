@@ -1,0 +1,11 @@
+Connecting to 192.168.64.4
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=kali-vpn-server
+Hash used: SHA384
+Signature type: ecdsa_secp384r1_sha384
+Verification: OK
+Verified peername: kali-vpn-server
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE

@@ -1,0 +1,518 @@
+Frame 1: Packet, 130 bytes on wire (1040 bits), 130 bytes captured (1040 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.382170000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.382170000 UTC
+    Epoch Arrival Time: 1797683880.382170000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 130 bytes (1040 bits)
+    Capture Length: 130 bytes (1040 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03), Dst: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+    Destination: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.4, Dst: 192.168.64.5
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 116
+    Identification: 0xe1e0 (57824)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x573e [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.4
+    Destination Address: 192.168.64.5
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 1194, Dst Port: 36503
+    Source Port: 1194
+    Destination Port: 36503
+    Length: 96
+    Checksum: 0x8cd0 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (88 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (84 bytes)
+        Data: 000100000000001de57483f237ed3f69771f6ab47e7c3abd0be2c8291941f567d62089a0ec2b7f129ea5e4f8a8e8e5d0f6db001a5247e946b09981bb26792050a7f68e3ebd213c4acdf579b6dde8a7dc7dcc3349
+
+Frame 2: Packet, 130 bytes on wire (1040 bits), 130 bytes captured (1040 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.382536000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.382536000 UTC
+    Epoch Arrival Time: 1797683880.382536000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 366.000 microseconds]
+    [Time delta from previous displayed frame: 366.000 microseconds]
+    [Time since reference or first frame: 366.000 microseconds]
+    Frame Number: 2
+    Frame Length: 130 bytes (1040 bits)
+    Capture Length: 130 bytes (1040 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa), Dst: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+    Destination: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.5, Dst: 192.168.64.4
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 116
+    Identification: 0xb30e (45838)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x8610 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.5
+    Destination Address: 192.168.64.4
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 36503, Dst Port: 1194
+    Source Port: 36503
+    Destination Port: 1194
+    Length: 96
+    Checksum: 0x4a02 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 366.000 microseconds]
+        [Time since previous frame: 366.000 microseconds]
+    UDP payload (88 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (84 bytes)
+        Data: 000100000000001f1d07c0bfd1eea3c49587ac2ca3b9761c3c7d1097154f5d20592c144dfc21cd401e145b528a8c862f572b836d1a39a066acbc3f05094a13dcabcadb52fd5d62af104cb3bbe3ccd10d3b356f85
+
+Frame 3: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.383110000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.383110000 UTC
+    Epoch Arrival Time: 1797683880.383110000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 574.000 microseconds]
+    [Time delta from previous displayed frame: 574.000 microseconds]
+    [Time since reference or first frame: 940.000 microseconds]
+    Frame Number: 3
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03), Dst: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+    Destination: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.4, Dst: 192.168.64.5
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0xe1e1 (57825)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x5745 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.4
+    Destination Address: 192.168.64.5
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 1194, Dst Port: 36503
+    Source Port: 1194
+    Destination Port: 36503
+    Length: 88
+    Checksum: 0x8114 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 3]
+    [Timestamps]
+        [Time since first frame: 940.000 microseconds]
+        [Time since previous frame: 574.000 microseconds]
+    UDP payload (80 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (76 bytes)
+        Data: 000100000000001e5a84af91e08229d2ab1499ede5c3a99c3d397e64f1da46e86adb5d7d08e629e8f7f98cadc3ec0fcc78c73b67a44e2f4e5bf747f72ab29f1b52f248d46a53aa13b263189f
+
+Frame 4: Packet, 214 bytes on wire (1712 bits), 214 bytes captured (1712 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.383254000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.383254000 UTC
+    Epoch Arrival Time: 1797683880.383254000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 144.000 microseconds]
+    [Time delta from previous displayed frame: 144.000 microseconds]
+    [Time since reference or first frame: 1.084000 milliseconds]
+    Frame Number: 4
+    Frame Length: 214 bytes (1712 bits)
+    Capture Length: 214 bytes (1712 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03), Dst: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+    Destination: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.4, Dst: 192.168.64.5
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 200
+    Identification: 0xe1e2 (57826)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x56e8 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.4
+    Destination Address: 192.168.64.5
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 1194, Dst Port: 36503
+    Source Port: 1194
+    Destination Port: 36503
+    Length: 180
+    Checksum: 0x198b [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 4]
+    [Timestamps]
+        [Time since first frame: 1.084000 milliseconds]
+        [Time since previous frame: 144.000 microseconds]
+    UDP payload (172 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (168 bytes)
+        Data […]: 000100000000001fff58b3c64b6eadd5feaea6ba467ab5d997bf3a7087f348cffeaf5c49c3c8dee54c75536fc2bd90ad7cff247dd5e94b94a7862025ffceb7864b429bb50db88013d0f9ada8277ec2105fc986d8a3f8606846b6ac3f686b5f0753ed56d3ac4a10e7c44ff4fa51dbed9488e
+
+Frame 5: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.383254000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.383254000 UTC
+    Epoch Arrival Time: 1797683880.383254000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 0.000000000 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 1.084000 milliseconds]
+    Frame Number: 5
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03), Dst: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+    Destination: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.4, Dst: 192.168.64.5
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0xe1e3 (57827)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x5743 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.4
+    Destination Address: 192.168.64.5
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 1194, Dst Port: 36503
+    Source Port: 1194
+    Destination Port: 36503
+    Length: 88
+    Checksum: 0x40cb [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 5]
+    [Timestamps]
+        [Time since first frame: 1.084000 milliseconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (80 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (76 bytes)
+        Data: 0001000000000020b182d7e738e5169be90bd7ffda169472bddc5622f3183ca63ff23f8916513455db8c9e15ddc007088102e97c86a0b07867579c0163f724502340dcd41b2048cc8ba0500f
+
+Frame 6: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.383319000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.383319000 UTC
+    Epoch Arrival Time: 1797683880.383319000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 65.000 microseconds]
+    [Time delta from previous displayed frame: 65.000 microseconds]
+    [Time since reference or first frame: 1.149000 milliseconds]
+    Frame Number: 6
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa), Dst: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+    Destination: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.5, Dst: 192.168.64.4
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0xb30f (45839)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x8617 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.5
+    Destination Address: 192.168.64.4
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 36503, Dst Port: 1194
+    Source Port: 36503
+    Destination Port: 1194
+    Length: 88
+    Checksum: 0x5a91 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 6]
+    [Timestamps]
+        [Time since first frame: 1.149000 milliseconds]
+        [Time since previous frame: 65.000 microseconds]
+    UDP payload (80 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (76 bytes)
+        Data: 00010000000000208dbd9f6ffc9731c289805c1d17c99b65a056ed17da83dc7337bea99d79afa7e585d9078ebf5817eb6d577d4556e5bc4d67b80c874adc9846587ca0b48ee01a7aa2f08cea
+
+Frame 7: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.383404000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.383404000 UTC
+    Epoch Arrival Time: 1797683880.383404000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 85.000 microseconds]
+    [Time delta from previous displayed frame: 85.000 microseconds]
+    [Time since reference or first frame: 1.234000 milliseconds]
+    Frame Number: 7
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa), Dst: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+    Destination: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.5, Dst: 192.168.64.4
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0xb310 (45840)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x8616 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.5
+    Destination Address: 192.168.64.4
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 36503, Dst Port: 1194
+    Source Port: 36503
+    Destination Port: 1194
+    Length: 88
+    Checksum: 0xf7a7 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 7]
+    [Timestamps]
+        [Time since first frame: 1.234000 milliseconds]
+        [Time since previous frame: 85.000 microseconds]
+    UDP payload (80 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (76 bytes)
+        Data: 00010000000000216e92baeb58997511c7e89875840306a3d45727f8360d1f61a002e2cbcde982cb98097e6a2314f6fc6b7c6e31994ea6ce0729ca08e4aad2aa8ba0207d307499b92a82afc2
+
+Frame 8: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 19, 2026 13:38:00.384056000 CET
+    UTC Arrival Time: Dec 19, 2026 12:38:00.384056000 UTC
+    Epoch Arrival Time: 1797683880.384056000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 652.000 microseconds]
+    [Time delta from previous displayed frame: 652.000 microseconds]
+    [Time since reference or first frame: 1.886000 milliseconds]
+    Frame Number: 8
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:openvpn]
+    Character encoding: ASCII (0)
+Ethernet II, Src: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03), Dst: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+    Destination: 16:21:c3:ca:b5:fa (16:21:c3:ca:b5:fa)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: b6:ba:6d:50:c6:03 (b6:ba:6d:50:c6:03)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.64.4, Dst: 192.168.64.5
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0xe1e4 (57828)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x5742 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.168.64.4
+    Destination Address: 192.168.64.5
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 1194, Dst Port: 36503
+    Source Port: 1194
+    Destination Port: 36503
+    Length: 88
+    Checksum: 0x740e [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 8]
+    [Timestamps]
+        [Time since first frame: 1.886000 milliseconds]
+        [Time since previous frame: 652.000 microseconds]
+    UDP payload (80 bytes)
+OpenVPN Protocol, Opcode: P_DATA_V2, Key ID: 0
+    Type: 0x48 [opcode/key_id]
+        0100 1... = Opcode: P_DATA_V2 (0x09)
+        .... .000 = Key ID: 0
+    Peer ID: 0
+    Data (76 bytes)
+        Data: 0001000000000021ce35bb75a3ae6997358bceeb0b0a7f9f44c3820440aa59d5e39e89f9847ef73d2e971b9ac154ae87f5c637afbf78af53e98c85694e85b7c5bdd5e6ee7d4467a8c120275f
+

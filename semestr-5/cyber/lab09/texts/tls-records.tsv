@@ -1,0 +1,20 @@
+4	TLSv1	0x0301	1	Client Hello (SNI=kali-vpn-server)
+6	TLSv1.2	0x0303,0x0303,0x0303,0x0303	2,11,12,14	Server Hello, Certificate, Server Key Exchange, Server Hello Done
+8	TLSv1.2	0x0303,0x0303,0x0303	16	Client Key Exchange, Change Cipher Spec, Encrypted Handshake Message
+9	TLSv1.2	0x0303,0x0303,0x0303	4	New Session Ticket, Change Cipher Spec, Encrypted Handshake Message
+10	TLSv1.2	0x0303		Application Data
+11	TLSv1.2	0x0303		Encrypted Alert
+12	TLSv1.2			
+17	TLSv1.2	0x0303		Application Data
+18	TLSv1.2	0x0303		Encrypted Alert
+24	TLSv1.3	0x0301	1	Client Hello (SNI=kali-vpn-server)
+26	TLSv1.3	0x0303,0x0303,0x0303	2	Server Hello, Change Cipher Spec, Application Data
+27	TLSv1.3	0x0303,0x0303,0x0303		Application Data, Application Data, Application Data
+29	TLSv1.3	0x0303,0x0303		Change Cipher Spec, Application Data
+30	TLSv1.3	0x0303		Application Data
+31	TLSv1.3	0x0303		Application Data
+32	TLSv1.3	0x0303		Application Data
+33	TLSv1.3	0x0303		Application Data
+34	TLSv1.3			
+39	TLSv1.3	0x0303		Application Data
+40	TLSv1.3	0x0303		Application Data

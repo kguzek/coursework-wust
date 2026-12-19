@@ -1,0 +1,11 @@
+TITLE	OpenVPN 2.7.8 aarch64-unknown-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]
+TIME	2026-12-19 13:55:01	1797684901
+HEADER	CLIENT_LIST	Common Name	Real Address	Virtual Address	Virtual IPv6 Address	Bytes Received	Bytes Sent	Connected Since	Connected Since (time_t)	Username	Client ID	Peer ID	Data Channel Cipher
+CLIENT_LIST	clientB	udp4:192.168.64.6:53618	10.88.88.3		710380585	18739595	2026-12-19 13:54:07	1797684847	UNDEF	1	1	DES-CBC
+CLIENT_LIST	clientA	udp4:192.168.64.5:33791	10.88.88.2		18739174	710380573	2026-12-19 13:54:04	1797684844	UNDEF	0	0	DES-CBC
+HEADER	ROUTING_TABLE	Virtual Address	Common Name	Real Address	Last Ref	Last Ref (time_t)
+ROUTING_TABLE	10.88.88.3	clientB	udp4:192.168.64.6:53618	2026-12-19 13:55:00	1797684900
+ROUTING_TABLE	10.88.88.2	clientA	udp4:192.168.64.5:33791	2026-12-19 13:55:00	1797684900
+GLOBAL_STATS	Max bcast/mcast queue length	2
+GLOBAL_STATS	dco_enabled	0
+END

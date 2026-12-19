@@ -1,0 +1,11 @@
+{
+  "setting": 4,
+  "cipher": "DES-CBC",
+  "auth_config": "MD5",
+  "file": "ubuntu.iso",
+  "bytes": 922746880,
+  "seconds": 57.795394662000035,
+  "MiB_per_s": 15.22612666885364,
+  "Mbit_per_s": 127.726007983359,
+  "exit_code": 0
+}

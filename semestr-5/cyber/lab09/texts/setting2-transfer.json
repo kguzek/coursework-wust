@@ -1,0 +1,11 @@
+{
+  "setting": 2,
+  "cipher": "AES-128-CBC",
+  "auth_config": "SHA1",
+  "file": "ubuntu.iso",
+  "bytes": 922746880,
+  "seconds": 19.82950226099979,
+  "MiB_per_s": 44.37832016241597,
+  "Mbit_per_s": 372.2723315410039,
+  "exit_code": 0
+}
