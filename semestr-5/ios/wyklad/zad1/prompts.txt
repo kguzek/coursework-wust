@@ -1,0 +1,37 @@
+Zadanie 1 - prompty do makiet ekranów
+Konrad Guzek
+
+P1. Szkic ogólny
+zrób 4 ekrany aplikacji iOS do wspólnego wyjazdu: przegląd, plan dnia,
+wydatki i inspiracje z globusem. ładny nowoczesny travel design, karty,
+dolna nawigacja. ekrany w rozmiarze iPhone'a
+Ekrany: szkice późniejszych 02, 03, 04, 05
+
+P2. Ekrany aplikacji
+zrób ekrany aplikacji zmykamy.pl, po polsku. zakładki:
+przegląd plan wydatki galeria ekipa. kolory ocean, tło #F5F2EB akcent
+#1F5FD1. dane: Lizbona z ekipą, Narty w Dolomitach, osoby Kuba Ola
+Michał Zosia. przegląd: dzień 3/7, kod do mieszkania 4821 i wi-fi,
+pogoda dla Rua de Belém 84. plan: Pastéis 9:30, Klasztor Hieronimitów
+11:00, Wieża Belém 14:00, zachód słońca 18:30, przy każdym przycisk
+Nawigacja. wydatki w euro przeliczane na złote. rozliczenia: 1966,76 zł,
+"3 przelewy zamiast 28", status Oczekuje. globus: Madera, 20°. tylko te funkcje
+Ekrany: wszystkie 9 (01-09)
+
+P3. Poprawki iOS
+popraw ekrany pod HIG: cele dotykowe min 44 pt, tekst: tytuł 34, reszta 15-17, pasek statusu jak w iOS, aktywna zakładka
+podświetlona, kwoty po polsku z przecinkiem, statusy opisane słowem
+a nie tylko kolorem
+Ekrany: wszystkie 9
+
+P4. Szczegóły
+popraw szczegóły: tytuł na zdjęciu okładki, karta dnia 3/7
+nachodzi na zdjęcie, kwoty w euro pod złotymi i kolor udziału
+użytkownika, kropki autorów w galerii, odliczanie 38 dni i pogoda
+klimatyczna w Dolomitach, osoby odpowiedzialne przy pakowaniu
+Ekrany: 03, 05, 06, 07, 08, 09
+
+P5. Teksty dokumentów
+napisz teksty projektu UI i analizy na podstawie ekranów z P2-P4. analiza: błędy pierwszego szkicu, poprawki, co jeszcze
+nie gra. projekt: założenia i ekrany
+Ekrany: wszystkie (dokumenty opisują całość)

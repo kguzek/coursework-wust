@@ -1,0 +1,72 @@
+Zadanie 1. Projekt interfejsu użytkownika aplikacji mobilnej
+Due 22 November 2026 23:59•Multiple submissions allowed•
+Closes 30 December 2026 23:59
+Instructions
+Cel: Poznanie procesu projektowania interfejsów użytkownika (UI/UX) aplikacji mobilnych oraz praktyczna ocena możliwości i ograniczeń narzędzi generatywnej sztucznej inteligencji.
+
+
+Opis zadania
+
+Zaprojektuj interfejs użytkownika aplikacji mobilnej przeznaczonej na platformę iOS. Wybierz jeden z poniższych tematów:
+
+    Aplikacja hotelowa — wyszukiwanie obiektów, przeglądanie ofert i rezerwacja pobytu.
+
+    Sklep internetowy — przeglądanie produktów, koszyk i składanie zamówień.
+
+    Przewodnik miejski — odkrywanie atrakcji, planowanie zwiedzania i przeglądanie informacji o miejscach.
+
+Możesz wykorzystać narzędzia AI wspomagające projektowanie, np. Google Stitch, lub inne wybrane rozwiązania. Dopuszczalne jest również wykonanie projektu samodzielnie, bez wykorzystania AI.
+
+
+Wymagania
+
+    Przygotuj minimum 5 ekranów przedstawiających spójny proces korzystania z aplikacji.
+
+    Zadbaj o czytelną nawigację, spójność wizualną oraz dostosowanie projektu do urządzeń iPhone.
+
+    Uwzględnij podstawowe zasady projektowania interfejsów iOS, w tym wytyczne Apple Human Interface Guidelines.
+
+    W przypadku wykorzystania AI możesz przeprowadzać kolejne iteracje projektu, modyfikować wybrane ekrany i udoskonalać poszczególne elementy.
+
+    Przeanalizuj jakość uzyskanego rezultatu, wskazując jego mocne strony, ograniczenia i potencjalne problemy z użytecznością.
+
+Wymagane materiały do oddania
+
+    Projekt UI — gotowe ekrany aplikacji (PDF, pliki graficzne lub link do projektu).
+
+    prompts.txt — lista promptów wykorzystanych podczas tworzenia i modyfikowania projektu, wraz z informacją, których ekranów dotyczyły. W przypadku projektu samodzielnego należy wskazać zastosowaną metodę projektowania.
+
+    analiza.pdf — krótka analiza (1–3 strony) zawierająca uwagi dotyczące jakości wygenerowanego projektu, zauważonych błędów i ograniczeń AI oraz wprowadzonych poprawek.
+
+Kryterium
+	
+
+Maks. punktów
+
+Jakość wizualna i spójność projektu
+	
+
+1,5
+
+Użyteczność, nawigacja i zgodność z zasadami iOS
+	
+
+1,5
+
+Kompletność projektu i spójność procesu użytkownika
+	
+
+1,0
+
+Analiza projektu, identyfikacja ograniczeń AI i uzasadnienie poprawek
+	
+
+1,0
+
+Razem
+	
+
+5,0
+
+Samo wykorzystanie narzędzia AI nie wpływa na ocenę. Oceniana jest jakość projektu oraz umiejętność krytycznej oceny zastosowanych rozwiązań.
+
